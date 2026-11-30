@@ -63,3 +63,16 @@ Couleurs de la maquette :
 - Sarcelle `#127C86` (tuiles alternées, 2e ligne du titre)
 - Vert clair `#9BD14B` (flèches, accents)
 - Fond blanc, fond teinté `#EEF6F8`
+
+## Administration
+
+Ouvrez http://127.0.0.1:8000/admin
+
+- Compte par défaut : `admin@exemple.fr` / `password` (créé par `php artisan migrate:fresh --seed`).
+  **Changez le mot de passe** dès la première connexion (menu « Mon profil »), ou définissez
+  `ADMIN_EMAIL` et `ADMIN_PASSWORD` dans `.env` avant de lancer les seeders.
+- Le tableau de bord permet d'ajouter, modifier et supprimer : cartes d'accueil, liens « En 1 clic »,
+  services, établissements, professionnels de santé et actualités.
+- Les images envoyées sont enregistrées dans `public/uploads/`.
+- Pour ajouter un champ ou une nouvelle rubrique à l'admin, modifiez `config/admin.php`
+  (les listes et formulaires sont générés automatiquement à partir de ce fichier).
