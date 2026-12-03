@@ -25,6 +25,7 @@ class ServiceSeeder extends Seeder
             ['Gynécologie-obstétrique', 'Femme-mère-enfant'],
             ['Imagerie médicale', 'Imagerie'],
             ['Hématologie', 'Médecine'],
+            ['Médecine physique et réadaptation', 'Médecine'],
         ];
 
         $establishmentId = Establishment::value('id');

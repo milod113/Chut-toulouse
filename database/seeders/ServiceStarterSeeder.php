@@ -111,6 +111,20 @@ class ServiceStarterSeeder extends Seeder
                     ['Hospitalisation', 'وحدة الاستشفاء', []],
                 ],
             ],
+            'medecine-physique-et-readaptation' => [
+                'description' => [
+                    'Le service de médecine physique et de réadaptation aide les patients à retrouver leurs capacités et leur autonomie après un accident, une maladie ou une opération.',
+                    'تساعد مصلحة الطب الفيزيائي وإعادة التأهيل المرضى على استعادة قدراتهم واستقلاليتهم بعد حادث أو مرض أو عملية.',
+                ],
+                'missions' => ['Rééducation et réadaptation des patients.'.$training, 'إعادة تأهيل المرضى وإدماجهم.'.$trainingArabic],
+                'units' => [
+                    ['Consultation de médecine physique', 'وحدة فحوصات الطب الفيزيائي', [['Consultation de médecine physique et de réadaptation', 'فحص الطب الفيزيائي وإعادة التأهيل']]],
+                    ['Kinésithérapie', 'وحدة العلاج الطبيعي', [['Rééducation motrice', 'التأهيل الحركي'], ['Rééducation respiratoire', 'التأهيل التنفسي']]],
+                    ['Ergothérapie et orthophonie', 'وحدة العلاج الوظيفي وتقويم النطق', [['Ergothérapie', 'العلاج الوظيفي'], ['Rééducation du langage et de la déglutition', 'تأهيل النطق والبلع']]],
+                    ['Appareillage', 'وحدة الأجهزة التقويمية', [['Appareillage sur mesure', 'الأجهزة المصنوعة حسب المقاس']]],
+                    ['Hospitalisation', 'وحدة الاستشفاء', []],
+                ],
+            ],
             'cardiologie' => [
                 'description' => [
                     'Le service de cardiologie prend en charge les maladies du cœur et des vaisseaux, en consultation, aux urgences et en hospitalisation.',

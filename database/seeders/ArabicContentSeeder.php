@@ -64,6 +64,7 @@ class ArabicContentSeeder extends Seeder
         return [
             'oncologie-medicale' => ['طب الأورام', 'علاج السرطان'],
             'hematologie' => ['أمراض الدم', 'الطب'],
+            'medecine-physique-et-readaptation' => ['الطب الفيزيائي وإعادة التأهيل', 'الطب'],
             'cardiologie' => ['أمراض القلب', 'القلب والأوعية'],
             'chirurgie-generale' => ['الجراحة العامة', 'الجراحة'],
             'neurochirurgie' => ['جراحة الأعصاب', 'العلوم العصبية'],
