@@ -2,8 +2,8 @@
 @section('title', __('Services médicaux'))
 
 @php
-    $groupTitle = fn ($group, string $category): string => $category === '' ? __('Autres services') : ($group->first()->localized('category') ?: $category);
-    $anchor = fn (string $category): string => 'pole-'.(\Illuminate\Support\Str::slug($category) ?: 'autres');
+    $groupTitle = fn ($group, string $slug): string => $slug === '' ? __('Autres services') : $group->first()->pole->localized('name');
+    $anchor = fn (string $slug): string => 'pole-'.($slug ?: 'autres');
     $filtered = $q !== '' || $category;
 @endphp
 

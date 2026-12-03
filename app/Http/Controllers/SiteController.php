@@ -26,16 +26,17 @@ class SiteController extends Controller
     public function services(Request $request)
     {
         $q = trim((string) $request->query('q'));
-        $category = $request->query('categorie');
+        $category = $request->query('pole') ?: $request->query('categorie');
 
-        $services = Service::with(['chief' => fn ($query) => $query->visible()])
+        $services = Service::with(['pole', 'chief' => fn ($query) => $query->visible()])
             ->when($q, fn ($query) => $query->whereAny(['name', 'category', 'description', 'name_ar', 'category_ar', 'description_ar'], 'like', "%{$q}%"))
-            ->when($category, fn ($query) => $query->where('category', $category))
+            ->when($category, fn ($query) => $query->whereHas('pole', fn ($pole) => $pole->where('slug', $category)->orWhere('name', $category)))
             ->orderBy('name')
             ->get();
 
-        $groups = $services->groupBy(fn (Service $service): string => (string) $service->category)
-            ->sortKeysUsing(fn (string $a, string $b): int => ($a === '') <=> ($b === '') ?: strcasecmp($a, $b));
+        // Dans l’ordre choisi pour les pôles ; les services sans pôle à la fin.
+        $groups = $services->sortBy(fn (Service $service): array => [$service->pole === null ? 1 : 0, $service->pole?->sort_order ?? 0, $service->pole?->name ?? ''])
+            ->groupBy(fn (Service $service): string => (string) $service->pole?->slug);
 
         return view('pages.services.index', compact('services', 'groups', 'q', 'category'));
     }

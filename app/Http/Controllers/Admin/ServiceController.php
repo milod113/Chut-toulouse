@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\Concerns\ResizesImages;
 use App\Http\Controllers\Controller;
 use App\Models\ChangeRequest;
 use App\Models\Establishment;
+use App\Models\Pole;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,11 +34,17 @@ class ServiceController extends Controller
     ];
 
     /** Champs réservés à l’administrateur : un chef de service ne peut pas les changer. */
-    private const ADMIN_ONLY = ['name', 'name_ar', 'category', 'category_ar', 'establishment_id', 'chief_id'];
+    private const ADMIN_ONLY = ['name', 'name_ar', 'pole_id', 'establishment_id', 'chief_id'];
 
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.services.index', ['services' => Service::with('establishment')->orderBy('name')->paginate(20)]);
+        $pole = $request->integer('pole');
+
+        return view('admin.services.index', [
+            'services' => Service::with('establishment', 'pole')->when($pole, fn ($query) => $query->where('pole_id', $pole))->orderBy('name')->paginate(20)->withQueryString(),
+            'poles' => Pole::orderBy('sort_order')->orderBy('name')->pluck('name', 'id'),
+            'pole' => $pole,
+        ]);
     }
 
     public function create(): View
@@ -102,6 +109,7 @@ class ServiceController extends Controller
         return view('admin.services.form', [
             'service' => $service,
             'establishments' => Establishment::orderBy('name')->pluck('name', 'id'),
+            'poles' => Pole::orderBy('sort_order')->orderBy('name')->pluck('name', 'id'),
             'staff' => $service->exists ? $service->practitioners()->orderBy('last_name')->get()->pluck('full_name', 'id') : [],
         ]);
     }
@@ -123,10 +131,9 @@ class ServiceController extends Controller
             'consultation_hours_ar' => ['nullable', 'string', 'max:255'],
             'beds' => ['nullable', 'integer', 'min:0', 'max:2000'],
             'name_ar' => ['nullable', 'string', 'max:255'],
-            'category_ar' => ['nullable', 'string', 'max:255'],
             'description_ar' => ['nullable', 'string', 'max:5000'],
             'name' => ['required', 'string', 'max:255'],
-            'category' => ['nullable', 'string', 'max:255'],
+            'pole_id' => ['nullable', 'exists:poles,id'],
             'description' => ['nullable', 'string', 'max:5000'],
             'phone' => ['nullable', 'string', 'max:255'],
             'establishment_id' => ['nullable', 'exists:establishments,id'],

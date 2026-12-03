@@ -12,7 +12,24 @@ class Service extends Model
 {
     use HasArabicText;
 
-    protected $fillable = ['name', 'slug', 'category', 'description', 'phone', 'establishment_id', 'name_ar', 'category_ar', 'description_ar', 'banner', 'chief_id', 'missions', 'missions_ar', 'location', 'location_ar', 'email', 'consultation_hours', 'consultation_hours_ar', 'beds'];
+    protected $fillable = ['name', 'slug', 'category', 'description', 'phone', 'establishment_id', 'name_ar', 'category_ar', 'description_ar', 'banner', 'pole_id', 'chief_id', 'missions', 'missions_ar', 'location', 'location_ar', 'email', 'consultation_hours', 'consultation_hours_ar', 'beds'];
+
+    protected static function booted(): void
+    {
+        // Le nom du pôle choisi est recopié sur le service, où il s’affiche et se cherche.
+        static::saving(function (Service $service): void {
+            if ($service->isDirty('pole_id')) {
+                $pole = $service->pole_id ? Pole::find($service->pole_id) : null;
+                $service->category = $pole?->name;
+                $service->category_ar = $pole?->name_ar;
+            }
+        });
+    }
+
+    public function pole(): BelongsTo
+    {
+        return $this->belongsTo(Pole::class);
+    }
 
     public function establishment(): BelongsTo
     {

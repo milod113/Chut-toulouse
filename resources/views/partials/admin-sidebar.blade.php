@@ -17,6 +17,7 @@
             'Hôpital' => [
                 ['Directions', 'admin.directions.index', 'admin.directions.*', 'map', null],
                 ['Services', 'admin.services.index', 'admin.services.*', 'grid', null],
+                ['Pôles', 'admin.poles.index', 'admin.poles.*', 'menu', null],
                 ['Professionnels', 'admin.practitioners.index', 'admin.practitioners.*', 'users', null],
                 ['Établissements', 'admin.establishments.index', 'admin.establishments.*', 'map', null],
             ],

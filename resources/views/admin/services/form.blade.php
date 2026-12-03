@@ -13,7 +13,8 @@
         <x-admin.field name="name" label="Nom" :value="$service->name" required />
     @endcan
     @can('admin')
-        <x-admin.field name="category" label="Pôle" :value="$service->category" />
+        <x-admin.field name="pole_id" label="Pôle" type="select" :options="$poles" :value="$service->pole_id" />
+        <p class="admin-help">Le pôle manque ? <a href="{{ route('admin.poles.create') }}">Créez-le dans Pôles</a>, puis revenez ici.</p>
     @endcan
     <x-admin.field name="phone" label="Téléphone" :value="$service->phone" />
     @can('admin')
@@ -37,9 +38,6 @@
         <legend>Version arabe (facultative : le français s’affiche si un champ est vide)</legend>
         @can('admin')
             <x-admin.field name="name_ar" label="Nom" dir="rtl" lang="ar" :value="$service->name_ar" />
-        @endcan
-        @can('admin')
-            <x-admin.field name="category_ar" label="Pôle" dir="rtl" lang="ar" :value="$service->category_ar" />
         @endcan
         <x-admin.field name="description_ar" label="Description" dir="rtl" lang="ar" :value="$service->description_ar" type="textarea" />
         <x-admin.field name="missions_ar" label="Missions" dir="rtl" lang="ar" :value="$service->missions_ar" type="textarea" />

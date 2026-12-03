@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\MapPointController;
 use App\Http\Controllers\Admin\MenuItemController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PasswordController;
+use App\Http\Controllers\Admin\PoleController;
 use App\Http\Controllers\Admin\PractitionerController;
 use App\Http\Controllers\Admin\QuickLinkController;
 use App\Http\Controllers\Admin\ServiceController;
@@ -119,6 +120,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('pages', AdminPageController::class)->except('show');
         Route::resource('articles', ArticleController::class)->except('show');
         Route::resource('services', ServiceController::class)->only('index', 'create', 'store', 'destroy');
+        Route::resource('poles', PoleController::class)->except('show');
         Route::resource('practitioners', PractitionerController::class)->except('show');
         Route::resource('establishments', EstablishmentController::class)->except('show');
         Route::resource('users', UserController::class)->except('show');

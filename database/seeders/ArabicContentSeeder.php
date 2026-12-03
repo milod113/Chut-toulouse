@@ -27,6 +27,10 @@ class ArabicContentSeeder extends Seeder
             ]);
         }
 
+        foreach ($this->services() as $slug => [, $category]) {
+            $this->fill(Service::firstWhere('slug', $slug)?->pole, ['name_ar' => $category]);
+        }
+
         $this->fill(Establishment::firstWhere('slug', 'chu-dr-tidjani-damerdji'), [
             'name_ar' => 'المركز الاستشفائي الجامعي د. تيجاني دمرجي',
             'address_ar' => '05، شارع محمد الخامس، 13000 تلمسان، الجزائر',
