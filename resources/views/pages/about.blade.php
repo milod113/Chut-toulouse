@@ -8,18 +8,11 @@
 <section class="section">
     <div class="container two-cols">
         <div class="prose">
-            @unless (app()->isLocale('ar'))
-                <p lang="ar" dir="rtl" class="lead">{{ config('hopital.name_ar') }}</p>
-            @endunless
             @if ($page)
                 @unless ($page->is_validated)
                     <p class="draft-note">{{ __('Cette page est en cours de validation par l’établissement. Confirmez les informations auprès du standard.') }} <bdi dir="ltr">{{ config('hopital.phone') }}</bdi></p>
                 @endunless
                 <div dir="auto">{!! $page->contentHtml() !!}</div>
-            @endif
-            @if (config('hopital.figures'))
-                <h2>{{ __('Chiffres clés') }}</h2>
-                @include('partials.figures')
             @endif
         </div>
         <aside class="info-box" id="contact">

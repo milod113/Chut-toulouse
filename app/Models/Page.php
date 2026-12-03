@@ -44,7 +44,13 @@ class Page extends Model
      */
     public function contentHtml(): string
     {
-        return Str::markdown($this->localized('content'), ['html_input' => 'escape', 'allow_unsafe_links' => false]);
+        return Str::markdown($this->localized('content'), [
+            'html_input' => 'escape',
+            'allow_unsafe_links' => false,
+            // Un retour à la ligne saisi reste un retour à la ligne sur le site.
+            'renderer' => ['soft_break' => '<br>
+'],
+        ]);
     }
 
     /**

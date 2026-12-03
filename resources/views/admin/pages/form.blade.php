@@ -15,7 +15,7 @@
         <x-admin.field name="phones_ar" label="Numéros : Libellé | numéro" dir="rtl" lang="ar" :value="$page->phones_ar" type="textarea" rows="6" />
         <x-admin.field name="content_ar" label="Texte de la page" dir="rtl" lang="ar" :value="$page->content_ar" type="textarea" rows="22" />
     </fieldset>
-    <p class="admin-help">Mise en forme : <code>## Titre</code> pour un intertitre, <code>- élément</code> pour une liste, <code>1. étape</code> pour des étapes, <code>[texte](/pages/urgences)</code> pour un lien. Laissez une ligne vide entre deux paragraphes.</p>
+    <p class="admin-help">Mise en forme : <code>## Titre</code> pour un intertitre, <code>- élément</code> pour une liste, <code>1. étape</code> pour des étapes, <code>[texte](/pages/urgences)</code> pour un lien. <code>**texte**</code> pour du gras. Laissez une ligne vide entre deux paragraphes.</p>
     <label class="admin-check">
         <input type="checkbox" name="is_validated" value="1" @checked(old('_token') ? old('is_validated') : $page->is_validated)>
         Contenu validé par l’établissement, en français et en arabe (retire le bandeau « en cours de validation »)
