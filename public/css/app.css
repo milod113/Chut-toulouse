@@ -236,6 +236,26 @@ html[dir="rtl"] .icon--arrow, html[dir="rtl"] .icon--arrow-right { scale: -1 1; 
     .logo__small { display: none; }
 }
 
+/* Fiche d'un service ----------------------------------------------------- */
+.two-cols > .service { min-width: 0; }
+.service__nav { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-bottom: 12px; margin-bottom: 32px; border-bottom: 1px solid var(--border); }
+.service__nav a { color: var(--secondary); font-weight: 500; text-decoration: none; padding: 4px 0; }
+.service__nav a:hover { text-decoration: underline; }
+.service h2 { scroll-margin-top: 112px; margin-top: 48px; }
+.service > h2:first-of-type { margin-top: 0; }
+.service h3 { margin: 20px 0 6px; font-size: 19px; font-weight: 500; color: var(--primary); }
+.service p { margin: 6px 0; max-width: 68ch; }
+.service__text { white-space: pre-line; }
+.service__meta { font-size: 14px; color: var(--muted); }
+.service__item { padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.service__item a { display: inline-block; margin-inline-end: 20px; color: var(--secondary); }
+.service summary { cursor: pointer; color: var(--secondary); padding: 6px 0; }
+.staff { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px 24px; }
+.person { display: flex; align-items: center; gap: 14px; }
+.person img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.person span { display: flex; flex-direction: column; }
+.person span span { font-size: 14px; color: var(--muted); }
+
 /* Pied de page ---------------------------------------------------------- */
 .site-footer { background: var(--primary-dark); color: #fff; }
 .site-footer__top { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px; padding-top: 64px; padding-bottom: 48px; }

@@ -8,6 +8,7 @@ use App\Models\Establishment;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
@@ -40,13 +41,15 @@ class ServiceController extends Controller
 
     public function update(Request $request, Service $service): RedirectResponse
     {
-        $service->update($this->validated($request));
+        $service->update($this->validated($request, $service));
 
-        return redirect()->route('admin.services.index')->with('status', 'Service : modification enregistrée.');
+        return redirect()->route('admin.services.edit', $service)->with('status', 'Service : modification enregistrée.');
     }
 
     public function destroy(Service $service): RedirectResponse
     {
+        // Supprimées une à une pour effacer aussi leurs fichiers PDF.
+        $service->publications->each->delete();
         $service->delete();
 
         return redirect()->route('admin.services.index')->with('status', 'Service : suppression effectuée.');
@@ -57,15 +60,25 @@ class ServiceController extends Controller
         return view('admin.services.form', [
             'service' => $service,
             'establishments' => Establishment::orderBy('name')->pluck('name', 'id'),
+            'staff' => $service->exists ? $service->practitioners()->orderBy('last_name')->get()->pluck('full_name', 'id') : [],
         ]);
     }
 
     /**
      * @return array<string, mixed>
      */
-    private function validated(Request $request): array
+    private function validated(Request $request, ?Service $service = null): array
     {
         return $request->validate([
+            'chief_id' => ['nullable', Rule::exists('practitioners', 'id')->where('service_id', $service?->id ?? 0)],
+            'missions' => ['nullable', 'string', 'max:5000'],
+            'missions_ar' => ['nullable', 'string', 'max:5000'],
+            'location' => ['nullable', 'string', 'max:255'],
+            'location_ar' => ['nullable', 'string', 'max:255'],
+            'email' => ['nullable', 'email', 'max:255'],
+            'consultation_hours' => ['nullable', 'string', 'max:255'],
+            'consultation_hours_ar' => ['nullable', 'string', 'max:255'],
+            'beds' => ['nullable', 'integer', 'min:0', 'max:2000'],
             'name_ar' => ['nullable', 'string', 'max:255'],
             'category_ar' => ['nullable', 'string', 'max:255'],
             'description_ar' => ['nullable', 'string', 'max:5000'],

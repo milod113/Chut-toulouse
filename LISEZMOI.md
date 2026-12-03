@@ -40,6 +40,12 @@ Les pages d’information (`/pages/...`) se rédigent dans l’admin. Leur texte
 
 Tableau de bord : `/admin` (pages, actualités, services, professionnels, établissements).
 
+## Fiche d’un service
+
+Dans `/admin` → Services → Modifier : présentation, unités, personnel, actes, travaux et publications.
+Un membre du personnel n’apparaît sur le site que si « Afficher sur le site public » est coché.
+Pour les photos et les PDF, lancez une fois `php artisan storage:link`.
+
 ## Pages
 
 | URL | Contenu |

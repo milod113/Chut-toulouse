@@ -11,7 +11,7 @@ class Service extends Model
 {
     use HasArabicText;
 
-    protected $fillable = ['name', 'slug', 'category', 'description', 'phone', 'establishment_id', 'name_ar', 'category_ar', 'description_ar'];
+    protected $fillable = ['name', 'slug', 'category', 'description', 'phone', 'establishment_id', 'name_ar', 'category_ar', 'description_ar', 'chief_id', 'missions', 'missions_ar', 'location', 'location_ar', 'email', 'consultation_hours', 'consultation_hours_ar', 'beds'];
 
     public function establishment(): BelongsTo
     {
@@ -21,6 +21,31 @@ class Service extends Model
     public function practitioners(): HasMany
     {
         return $this->hasMany(Practitioner::class);
+    }
+
+    public function units(): HasMany
+    {
+        return $this->hasMany(Unit::class)->orderBy('sort_order')->orderBy('name');
+    }
+
+    public function acts(): HasMany
+    {
+        return $this->hasMany(Act::class)->orderBy('name');
+    }
+
+    public function works(): HasMany
+    {
+        return $this->hasMany(Work::class)->orderByDesc('year')->orderBy('title');
+    }
+
+    public function publications(): HasMany
+    {
+        return $this->hasMany(Publication::class)->orderByDesc('year')->orderBy('title');
+    }
+
+    public function chief(): BelongsTo
+    {
+        return $this->belongsTo(Practitioner::class, 'chief_id');
     }
 
     public function getRouteKeyName(): string

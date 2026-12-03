@@ -7,7 +7,7 @@
     <title>@yield('title') · Administration</title>
     <link rel="icon" href="{{ asset(config('hopital.logo')) }}" type="image/png">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=3">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=4">
 </head>
 <body class="admin">
     @auth

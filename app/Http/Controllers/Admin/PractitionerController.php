@@ -62,12 +62,16 @@ class PractitionerController extends Controller
      */
     private function validated(Request $request): array
     {
-        return $request->validate([
+        $data = $request->validate([
+            'role' => ['nullable', 'string', 'max:255'],
+            'role_ar' => ['nullable', 'string', 'max:255'],
             'title' => ['nullable', 'string', 'max:20'],
             'first_name' => ['required', 'string', 'max:255'],
             'last_name' => ['required', 'string', 'max:255'],
             'specialty' => ['nullable', 'string', 'max:255'],
             'service_id' => ['nullable', 'exists:services,id'],
         ]);
+
+        return [...$data, 'is_visible' => $request->boolean('is_visible')];
     }
 }

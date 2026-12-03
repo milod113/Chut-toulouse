@@ -45,7 +45,14 @@ class SiteController extends Controller
 
     public function service(Service $service)
     {
-        $service->load('establishment', 'practitioners');
+        $service->load([
+            'establishment',
+            'practitioners' => fn ($query) => $query->visible()->orderBy('last_name'),
+            'units.chief',
+            'acts.unit',
+            'works.unit',
+            'publications',
+        ]);
 
         return view('pages.services.show', compact('service'));
     }
@@ -54,7 +61,7 @@ class SiteController extends Controller
     {
         $q = trim((string) $request->query('q'));
 
-        $practitioners = Practitioner::with('service')
+        $practitioners = Practitioner::visible()->with('service')
             ->when($q, fn ($query) => $query->where(fn ($w) => $w
                 ->where('last_name', 'like', "%{$q}%")
                 ->orWhere('first_name', 'like', "%{$q}%")
@@ -101,7 +108,7 @@ class SiteController extends Controller
             $results = [
                 'Services' => Service::whereAny(['name', 'category', 'name_ar', 'category_ar'], 'like', "%{$q}%")->take(10)->get()
                     ->map(fn ($s) => ['title' => $s->localized('name'), 'meta' => $s->localized('category'), 'url' => route('services.show', $s)]),
-                'Professionnels' => Practitioner::where('last_name', 'like', "%{$q}%")->orWhere('specialty', 'like', "%{$q}%")->take(10)->get()
+                'Professionnels' => Practitioner::visible()->where(fn ($query) => $query->whereAny(['last_name', 'specialty'], 'like', "%{$q}%"))->take(10)->get()
                     ->map(fn ($p) => ['title' => $p->full_name, 'meta' => __((string) $p->specialty), 'url' => route('practitioners', ['q' => $p->last_name])]),
                 'Établissements' => Establishment::whereAny(['name', 'name_ar'], 'like', "%{$q}%")->take(10)->get()
                     ->map(fn ($e) => ['title' => $e->localized('name'), 'meta' => $e->localized('address'), 'url' => route('establishments.show', $e)]),

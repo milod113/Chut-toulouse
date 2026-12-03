@@ -7,6 +7,11 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PractitionerController;
 use App\Http\Controllers\Admin\ServiceController;
+use App\Http\Controllers\Admin\ServiceSections\ActController;
+use App\Http\Controllers\Admin\ServiceSections\PublicationController;
+use App\Http\Controllers\Admin\ServiceSections\StaffController;
+use App\Http\Controllers\Admin\ServiceSections\UnitController;
+use App\Http\Controllers\Admin\ServiceSections\WorkController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +50,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('pages', AdminPageController::class)->except('show');
         Route::resource('articles', ArticleController::class)->except('show');
         Route::resource('services', ServiceController::class)->except('show');
+
+        foreach (['units' => UnitController::class, 'practitioners' => StaffController::class, 'acts' => ActController::class, 'works' => WorkController::class, 'publications' => PublicationController::class] as $section => $controller) {
+            Route::resource("services.{$section}", $controller)->except('show')->parameters([$section => 'record']);
+        }
+
         Route::resource('practitioners', PractitionerController::class)->except('show');
         Route::resource('establishments', EstablishmentController::class)->except('show');
     });
