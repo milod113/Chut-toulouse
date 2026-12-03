@@ -15,7 +15,7 @@ class SiteController extends Controller
     {
         return view('pages.home', [
             'cards' => HomeCard::where('is_active', true)->orderBy('sort_order')->get(),
-            'articles' => Article::orderByDesc('published_at')->take(3)->get(),
+            'articles' => Article::orderByDesc('published_at')->take(4)->get(),
             'establishments' => Establishment::orderBy('name')->take(4)->get(),
         ]);
     }
