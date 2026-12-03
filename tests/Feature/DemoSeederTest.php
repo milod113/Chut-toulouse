@@ -11,6 +11,7 @@ use App\Models\Practitioner;
 use App\Models\Service;
 use App\Models\User;
 use Database\Seeders\DemoCardiologySeeder;
+use Database\Seeders\DemoGeneralSurgerySeeder;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -73,6 +74,28 @@ class DemoSeederTest extends TestCase
         $this->assertSame($before, $service->only(array_keys($before)));
         $this->assertSame($unitsBefore, $service->units()->pluck('description', 'id')->all());
         $this->assertSame($actsBefore, $service->acts()->count());
+        $this->assertSame([], Storage::disk('public')->allFiles());
+    }
+
+    public function test_the_surgery_demo_keeps_the_people_entered_by_hand_and_the_other_demo(): void
+    {
+        $service = Service::where('slug', 'chirurgie-generale')->firstOrFail();
+        $chief = $service->practitioners()->create(['title' => 'Pr', 'first_name' => 'Chef', 'last_name' => 'Saisi', 'category' => 'Médical', 'is_visible' => true]);
+        $service->update(['chief_id' => $chief->id]);
+
+        $this->seed(DemoCardiologySeeder::class);
+        $this->seed(DemoGeneralSurgerySeeder::class);
+        $this->seed(DemoGeneralSurgerySeeder::class);
+
+        $this->assertSame(23, $service->practitioners()->count());
+        $this->assertSame($chief->id, $service->fresh()->chief_id);
+        $this->assertSame(17, Service::where('slug', 'cardiologie')->firstOrFail()->practitioners()->count());
+        $this->get('/services/chirurgie-generale')->assertOk()->assertSee('Chef Saisi')->assertSee('Consultation d’anesthésie');
+
+        $this->artisan('app:remove-demo')->assertSuccessful();
+
+        $this->assertSame([$chief->id], Practitioner::pluck('id')->all());
+        $this->assertSame($chief->id, $service->fresh()->chief_id);
         $this->assertSame([], Storage::disk('public')->allFiles());
     }
 

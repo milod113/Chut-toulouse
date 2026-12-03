@@ -15,8 +15,8 @@ use App\Models\Publication;
 use App\Models\Service;
 use App\Models\User;
 use App\Models\Work;
-use Database\Seeders\DemoCardiologySeeder;
 use Database\Seeders\DemoSeeder;
+use Database\Seeders\DemoServiceSeeder;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -45,8 +45,8 @@ class RemoveDemoData extends Command
             User::where('email', 'like', '%'.DemoSeeder::EMAIL_SUFFIX),
         ];
 
-        // D’abord la démonstration complète de la cardiologie, qui remet aussi les fiches modifiées.
-        $count = DemoCardiologySeeder::remove();
+        // D’abord les démonstrations complètes des services, qui remettent aussi les fiches modifiées.
+        $count = DemoServiceSeeder::removeAll();
 
         foreach ($records as $query) {
             $found = $query->get();
