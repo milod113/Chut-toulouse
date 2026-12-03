@@ -29,13 +29,16 @@ class SiteController extends Controller
             ->when($q, fn ($query) => $query->where(fn ($w) => $w
                 ->where('name', 'like', "%{$q}%")
                 ->orWhere('category', 'like', "%{$q}%")
-                ->orWhere('description', 'like', "%{$q}%")))
+                ->orWhere('description', 'like', "%{$q}%")
+                ->orWhere('name_ar', 'like', "%{$q}%")
+                ->orWhere('category_ar', 'like', "%{$q}%")))
             ->when($category, fn ($query) => $query->where('category', $category))
             ->orderBy('name')
             ->paginate(12)
             ->withQueryString();
 
-        $categories = Service::whereNotNull('category')->distinct()->orderBy('category')->pluck('category');
+        $categories = Service::whereNotNull('category')->orderBy('category')->get(['category', 'category_ar'])->unique('category')
+            ->mapWithKeys(fn (Service $service): array => [$service->category => $service->localized('category')]);
 
         return view('pages.services.index', compact('services', 'categories', 'q', 'category'));
     }
@@ -96,14 +99,14 @@ class SiteController extends Controller
 
         if ($q !== '') {
             $results = [
-                'Services' => Service::where('name', 'like', "%{$q}%")->orWhere('category', 'like', "%{$q}%")->take(10)->get()
-                    ->map(fn ($s) => ['title' => $s->name, 'meta' => $s->category, 'url' => route('services.show', $s)]),
+                'Services' => Service::whereAny(['name', 'category', 'name_ar', 'category_ar'], 'like', "%{$q}%")->take(10)->get()
+                    ->map(fn ($s) => ['title' => $s->localized('name'), 'meta' => $s->localized('category'), 'url' => route('services.show', $s)]),
                 'Professionnels' => Practitioner::where('last_name', 'like', "%{$q}%")->orWhere('specialty', 'like', "%{$q}%")->take(10)->get()
-                    ->map(fn ($p) => ['title' => $p->full_name, 'meta' => $p->specialty, 'url' => route('practitioners', ['q' => $p->last_name])]),
-                'Établissements' => Establishment::where('name', 'like', "%{$q}%")->take(10)->get()
-                    ->map(fn ($e) => ['title' => $e->name, 'meta' => $e->address, 'url' => route('establishments.show', $e)]),
-                'Actualités' => Article::where('title', 'like', "%{$q}%")->take(10)->get()
-                    ->map(fn ($a) => ['title' => $a->title, 'meta' => $a->published_at?->translatedFormat('d F Y'), 'url' => route('articles.show', $a)]),
+                    ->map(fn ($p) => ['title' => $p->full_name, 'meta' => __((string) $p->specialty), 'url' => route('practitioners', ['q' => $p->last_name])]),
+                'Établissements' => Establishment::whereAny(['name', 'name_ar'], 'like', "%{$q}%")->take(10)->get()
+                    ->map(fn ($e) => ['title' => $e->localized('name'), 'meta' => $e->localized('address'), 'url' => route('establishments.show', $e)]),
+                'Actualités' => Article::whereAny(['title', 'title_ar'], 'like', "%{$q}%")->take(10)->get()
+                    ->map(fn ($a) => ['title' => $a->localized('title'), 'meta' => $a->published_at?->translatedFormat('d F Y'), 'url' => route('articles.show', $a)]),
             ];
         }
 

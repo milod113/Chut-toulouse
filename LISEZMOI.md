@@ -1,11 +1,13 @@
-# Site hospitalier – Laravel
+# Site du CHU de Tlemcen – Laravel
 
 Site vitrine d'hôpital (Laravel 13, Blade, SQLite) inspiré de la mise en page des sites de CHU :
 en-tête avec méga-menu, grand titre d'accueil en deux couleurs, cartes « image + tuile colorée »
 avec coin arrondi en bas à droite et flèche verte, rubrique « En 1 clic », actualités,
 établissements, pied de page, et barre de navigation mobile en bas (Menu / En 1 clic / Recherche).
 
-Le nom, le logo, les images et les textes sont **fictifs** : remplacez-les par les vôtres.
+Le nom, le logo et les coordonnées sont ceux du CHU Dr Tidjani Damerdji de Tlemcen. Les images sont des
+illustrations provisoires. La liste des services est partielle, et les professionnels et actualités sont
+vides : à compléter et valider auprès de l’établissement avant toute mise en ligne.
 
 ## Installation
 
@@ -26,6 +28,18 @@ Ouvrez ensuite http://127.0.0.1:8000
 Pour utiliser MySQL plutôt que SQLite, modifiez `DB_CONNECTION`, `DB_DATABASE`, etc. dans `.env`
 puis relancez `php artisan migrate:fresh --seed`.
 
+## Administration
+
+```bash
+php artisan migrate
+php artisan app:create-admin admin@exemple.dz   # relancer pour réinitialiser le mot de passe
+```
+
+Les pages d’information (`/pages/...`) se rédigent dans l’admin. Leur texte de départ vient de
+`database/seeders/PageSeeder.php` (`php artisan db:seed --class=PageSeeder`).
+
+Tableau de bord : `/admin` (pages, actualités, services, professionnels, établissements).
+
 ## Pages
 
 | URL | Contenu |
@@ -38,6 +52,7 @@ puis relancez `php artisan migrate:fresh --seed`.
 | `/etablissements/{slug}` | Fiche établissement |
 | `/actualites` | Actualités |
 | `/recherche?q=` | Recherche globale |
+| `/a-propos` | Présentation, chiffres clés et contact |
 | `/en-construction` | Page générique pour les liens pas encore créés |
 
 ## Personnaliser
@@ -46,7 +61,7 @@ puis relancez `php artisan migrate:fresh --seed`.
 |---|---|
 | Couleurs, police, arrondis | `public/css/app.css` (variables en haut du fichier) |
 | Nom, titre d'accueil, téléphone, adresse, menus, réseaux sociaux | `config/hopital.php` |
-| Logo | `public/images/logo.svg` (ou changez `logo` dans `config/hopital.php`) |
+| Logo | `public/images/logo-chu.png` (ou changez `logo` dans `config/hopital.php`) |
 | Cartes de l'accueil | `database/seeders/HomeCardSeeder.php` (table `home_cards`) |
 | Liens « En 1 clic » | `database/seeders/QuickLinkSeeder.php` (table `quick_links`) |
 | Services, établissements, médecins, actualités | `database/seeders/*Seeder.php` |
@@ -59,7 +74,7 @@ Après avoir modifié un seeder : `php artisan migrate:fresh --seed`.
 
 Couleurs de la maquette :
 
-- Bleu pétrole `#00506E` (tuiles, titres)
-- Sarcelle `#127C86` (tuiles alternées, 2e ligne du titre)
-- Vert clair `#9BD14B` (flèches, accents)
-- Fond blanc, fond teinté `#EEF6F8`
+- Bleu `#1D4E7C` (tuiles, titres)
+- Vert olive `#56721A` (tuiles alternées, 2e ligne du titre)
+- Vert clair `#B7D65C` (flèches, accents)
+- Fond blanc, fond teinté `#F1F6FA`

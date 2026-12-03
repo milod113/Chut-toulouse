@@ -15,12 +15,12 @@ class HomeCardSeeder extends Seeder
         HomeCard::truncate();
 
         $cards = [
-            ['Rechercher un personnel de santé', '/professionnels', 'images/card-personnel.svg', 'primary'],
-            ['Rechercher un service médical', '/services', 'images/card-service.svg', 'secondary'],
-            ['Accéder à un établissement', '/etablissements', 'images/card-etablissement.svg', 'primary'],
-            ['Préparer mon hospitalisation', '/en-construction', 'images/card-hospitalisation.svg', 'secondary'],
-            ['Prendre rendez-vous', '/en-construction', 'images/card-rdv.svg', 'primary'],
-            ['Nous rejoindre', '/en-construction', 'images/card-recrutement.svg', 'secondary'],
+            ['Rechercher un personnel de santé', '/professionnels', 'images/card-personnel.jpg', 'primary'],
+            ['Rechercher un service médical', '/services', 'images/card-service.jpg', 'secondary'],
+            ['Accéder à un établissement', '/etablissements', 'images/card-etablissement.jpg', 'primary'],
+            ['Préparer mon hospitalisation', '/pages/preparer-mon-hospitalisation', 'images/card-hospitalisation.jpg', 'secondary'],
+            ['Prendre rendez-vous', '/pages/prendre-rendez-vous', 'images/card-rdv.jpg', 'primary'],
+            ['Nous rejoindre', '/pages/recrutement', 'images/card-recrutement.jpg', 'secondary'],
         ];
 
         foreach ($cards as $i => [$title, $url, $image, $color]) {

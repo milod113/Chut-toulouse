@@ -5,42 +5,52 @@
 | Identité de l'établissement
 |--------------------------------------------------------------------------
 | Modifiez ces valeurs (ou les variables .env correspondantes) pour
-| rebaptiser le site. Le logo se trouve dans public/images/logo.svg.
+| rebaptiser le site. Le logo se trouve dans public/images/logo-chu.png
+| (version recadrée de « public/Logo CHU.jpg »).
 */
 
 return [
-    'name' => env('HOPITAL_NAME', 'Hôpital Horizon'),
-    'short_name' => env('HOPITAL_SHORT_NAME', 'HORIZON'),
-    'baseline' => env('HOPITAL_BASELINE', 'Centre hospitalier universitaire'),
-    'logo' => env('HOPITAL_LOGO', 'images/logo.svg'),
+    'name' => env('HOPITAL_NAME', 'CHU Dr Tidjani Damerdji de Tlemcen'),
+    'short_name' => env('HOPITAL_SHORT_NAME', 'TLEMCEN'),
+    'baseline' => env('HOPITAL_BASELINE', 'Centre hospitalo-universitaire'),
+    'logo' => env('HOPITAL_LOGO', 'images/logo-chu.png'),
 
     // Titre de la page d'accueil (2 lignes, la 2e est en couleur secondaire)
     'hero_line_1' => 'Mobilisés chaque jour',
     'hero_line_2' => 'pour votre santé',
 
-    'phone' => '01 23 45 67 89',
-    'address' => '1 avenue de l’Exemple, 00000 Ville',
-    'email' => 'contact@exemple.fr',
+    'name_ar' => 'المركز الاستشفائي الجامعي د. تيجاني دمرجي بتلمسان',
+
+    'phone' => '+213 43 41 72 34',
+    'fax' => '+213 43 41 72 14',
+    'address' => '05, boulevard Mohammed V, 13000 Tlemcen, Algérie',
+    'email' => 'chut@chu-tlemcen.dz',
+
+    // Chiffres clés (source : page LinkedIn de l'établissement)
+    'figures' => [
+        '1986' => 'année de fondation',
+        '646' => 'lits',
+        '44' => 'services et laboratoires',
+        '1,5 M' => 'd’habitants couverts',
+        '13 ha' => 'de superficie',
+    ],
 
     'social' => [
-        'Facebook' => '#',
-        'LinkedIn' => '#',
-        'Instagram' => '#',
-        'YouTube' => '#',
+        'LinkedIn' => 'https://dz.linkedin.com/company/university-hospital-center-tlemcen',
     ],
 
     // Menu principal (mega-menu). Chaque rubrique contient des colonnes de liens.
     'menu' => [
         'Patients & visiteurs' => [
             'Préparer ma venue' => [
-                'Prendre rendez-vous' => '/en-construction',
-                'Préparer mon hospitalisation' => '/en-construction',
-                'Tarifs et frais de séjour' => '/en-construction',
+                'Prendre rendez-vous' => '/pages/prendre-rendez-vous',
+                'Préparer mon hospitalisation' => '/pages/preparer-mon-hospitalisation',
+                'Tarifs et frais de séjour' => '/pages/tarifs-et-frais-de-sejour',
             ],
             'Pendant mon séjour' => [
-                'Droits du patient' => '/en-construction',
-                'Visites et horaires' => '/en-construction',
-                'Associations de patients' => '/en-construction',
+                'Droits du patient' => '/pages/droits-du-patient',
+                'Visites et horaires' => '/pages/visites-et-horaires',
+                'Associations de patients' => '/pages/associations-de-patients',
             ],
         ],
         'Offre de soins' => [
@@ -50,43 +60,37 @@ return [
                 'Un établissement' => '/etablissements',
             ],
             'Urgences' => [
-                'Urgences adultes' => '/en-construction',
-                'Urgences pédiatriques' => '/en-construction',
+                'Que faire en cas d’urgence' => '/pages/urgences',
             ],
         ],
         'Recherche & innovation' => [
             'Recherche' => [
-                'Essais cliniques' => '/en-construction',
-                'Équipes de recherche' => '/en-construction',
+                'Essais cliniques' => '/pages/essais-cliniques',
+                'Équipes de recherche' => '/pages/equipes-de-recherche',
             ],
             'Innovation' => [
-                'Projets innovants' => '/en-construction',
+                'Projets innovants' => '/pages/projets-innovants',
             ],
         ],
         'Formation' => [
             'Se former' => [
-                'Écoles et instituts' => '/en-construction',
-                'Formation continue' => '/en-construction',
+                'Écoles et instituts' => '/pages/ecoles-et-instituts',
+                'Formation continue' => '/pages/formation-continue',
             ],
         ],
         "L'hôpital" => [
             'Découvrir' => [
-                'Qui sommes-nous ?' => '/en-construction',
+                'Qui sommes-nous ?' => '/a-propos',
                 'Actualités' => '/actualites',
-                'Recrutement' => '/en-construction',
-            ],
-            'Nous soutenir' => [
-                'Faire un don' => '/en-construction',
-                'Mécénat' => '/en-construction',
+                'Recrutement' => '/pages/recrutement',
             ],
         ],
     ],
 
     // Liens de la barre supérieure
     'top_links' => [
-        'Espace professionnels' => '/en-construction',
-        'Recrutement' => '/en-construction',
-        'Faire un don' => '/en-construction',
-        'Nous contacter' => '/en-construction',
+        'Espace professionnels' => '/admin',
+        'Recrutement' => '/pages/recrutement',
+        'Nous contacter' => '/a-propos#contact',
     ],
 ];

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->isLocale('ar') ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@hasSection('title')@yield('title') · @endif{{ config('hopital.name') }}</title>
-    <meta name="description" content="@yield('description', config('hopital.name') . ' – ' . config('hopital.baseline'))">
-    <meta name="theme-color" content="#00506E">
-    <link rel="icon" href="{{ asset(config('hopital.logo')) }}" type="image/svg+xml">
+    <title>@hasSection('title')@yield('title') · @endif{{ __(config('hopital.name')) }}</title>
+    <meta name="description" content="@yield('description', __(config('hopital.name')) . ' – ' . __(config('hopital.baseline')))">
+    <meta name="theme-color" content="#1D4E7C">
+    <link rel="icon" href="{{ asset(config('hopital.logo')) }}" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=1">
+    <link href="https://fonts.googleapis.com/css2?family={{ app()->isLocale('ar') ? 'Readex+Pro' : 'Lexend' }}:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=8">
 </head>
 <body>
-    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <a class="skip-link" href="#contenu">{{ __('Aller au contenu') }}</a>
 
     @include('partials.header')
 

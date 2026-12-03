@@ -15,13 +15,13 @@ class QuickLinkSeeder extends Seeder
         QuickLink::truncate();
 
         $links = [
-            ['Prendre rendez-vous', '/en-construction', 'calendar'],
-            ['Urgences', '/en-construction', 'phone'],
+            ['Prendre rendez-vous', '/pages/prendre-rendez-vous', 'calendar'],
+            ['Urgences', '/pages/urgences', 'phone'],
             ['Plans et accès', '/etablissements', 'map'],
-            ['Payer ma facture', '/en-construction', 'euro'],
-            ['Demander mon dossier médical', '/en-construction', 'document'],
-            ['Faire un don', '/en-construction', 'heart'],
-            ['Offres d’emploi', '/en-construction', 'users'],
+            ['Payer ma facture', '/pages/payer-ma-facture', 'document'],
+            ['Demander mon dossier médical', '/pages/demander-mon-dossier-medical', 'document'],
+            ['Nous contacter', '/a-propos#contact', 'phone'],
+            ['Offres d’emploi', '/pages/recrutement', 'users'],
             ['Trouver un service', '/services', 'search'],
         ];
 

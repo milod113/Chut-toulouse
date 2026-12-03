@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasArabicText;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Establishment extends Model
 {
-    protected $fillable = ['name', 'slug', 'address', 'phone', 'description', 'image'];
+    use HasArabicText;
+
+    protected $fillable = ['name', 'slug', 'address', 'phone', 'description', 'image', 'name_ar', 'address_ar', 'description_ar'];
 
     public function services(): HasMany
     {

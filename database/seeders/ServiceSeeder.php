@@ -11,39 +11,28 @@ class ServiceSeeder extends Seeder
 {
     public function run(): void
     {
-        $byName = Establishment::pluck('id', 'name');
-
-        // [nom, catégorie (pôle), établissement]
+        // Liste partielle (l'établissement compte 44 services et laboratoires) : à compléter.
+        // [nom, pôle]
         $services = [
-            ['Cardiologie', 'Cœur et vaisseaux', 'Hôpital Central'],
-            ['Chirurgie vasculaire', 'Cœur et vaisseaux', 'Hôpital Central'],
-            ['Neurologie', 'Neurosciences', 'Hôpital Central'],
-            ['Neurochirurgie', 'Neurosciences', 'Hôpital Central'],
-            ['Urgences adultes', 'Urgences', 'Hôpital Central'],
-            ['Urgences pédiatriques', 'Urgences', 'Hôpital des Enfants'],
-            ['Pédiatrie générale', 'Enfants', 'Hôpital des Enfants'],
-            ['Chirurgie pédiatrique', 'Enfants', 'Hôpital des Enfants'],
-            ['Oncologie médicale', 'Cancérologie', 'Institut du Cancer'],
-            ['Radiothérapie', 'Cancérologie', 'Institut du Cancer'],
-            ['Hématologie', 'Cancérologie', 'Institut du Cancer'],
-            ['Gériatrie', 'Gériatrie', 'Hôpital Nord'],
-            ['Médecine physique et réadaptation', 'Réadaptation', 'Hôpital Nord'],
-            ['Pneumologie', 'Voies respiratoires', 'Hôpital Nord'],
-            ['Gynécologie', 'Femme-mère-enfant', 'Maternité Les Lilas'],
-            ['Obstétrique', 'Femme-mère-enfant', 'Maternité Les Lilas'],
-            ['Néonatologie', 'Femme-mère-enfant', 'Maternité Les Lilas'],
-            ['Dermatologie', 'Médecine', 'Hôpital Central'],
-            ['Ophtalmologie', 'Tête et cou', 'Hôpital Central'],
-            ['ORL', 'Tête et cou', 'Hôpital Central'],
+            ['Oncologie médicale', 'Cancérologie'],
+            ['Cardiologie', 'Cœur et vaisseaux'],
+            ['Chirurgie générale', 'Chirurgie'],
+            ['Neurochirurgie', 'Neurosciences'],
+            ['Dermatologie', 'Médecine'],
+            ['Gastro-entérologie', 'Médecine'],
+            ['Pneumo-phtisiologie', 'Médecine'],
+            ['Gynécologie-obstétrique', 'Femme-mère-enfant'],
+            ['Imagerie médicale', 'Imagerie'],
         ];
 
-        foreach ($services as $i => [$name, $category, $establishment]) {
-            Service::updateOrCreate(['slug' => Str::slug($name)], [
+        $establishmentId = Establishment::value('id');
+
+        foreach ($services as [$name, $category]) {
+            Service::firstOrCreate(['slug' => Str::slug($name)], [
                 'name' => $name,
                 'category' => $category,
-                'description' => "Le service de {$name} accueille les patients en consultation et en hospitalisation. Texte d'exemple à remplacer.",
-                'phone' => '01 23 45 ' . str_pad((string) (10 + $i), 2, '0', STR_PAD_LEFT) . ' 00',
-                'establishment_id' => $byName[$establishment] ?? null,
+                'description' => 'Pour tout renseignement sur ce service, contactez le standard du CHU.',
+                'establishment_id' => $establishmentId,
             ]);
         }
     }

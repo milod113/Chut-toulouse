@@ -3,5 +3,5 @@
   <rect width="400" height="300" fill="url(#b)"/>
   <circle cx="330" cy="60" r="90" fill="#fff" opacity=".12"/>
   <circle cx="40" cy="280" r="110" fill="#fff" opacity=".10"/>
-  <circle cx="150" cy="120" r="32" fill="#00506E"/><circle cx="250" cy="120" r="32" fill="#127C86"/><path d="M90 260c0-50 27-85 60-85s60 35 60 85z" fill="#fff"/><path d="M190 260c0-50 27-85 60-85s60 35 60 85z" fill="#fff" opacity=".9"/>
+  <circle cx="150" cy="120" r="32" fill="#1D4E7C"/><circle cx="250" cy="120" r="32" fill="#56721A"/><path d="M90 260c0-50 27-85 60-85s60 35 60 85z" fill="#fff"/><path d="M190 260c0-50 27-85 60-85s60 35 60 85z" fill="#fff" opacity=".9"/>
 </svg>
