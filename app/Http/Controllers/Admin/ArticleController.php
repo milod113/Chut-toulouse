@@ -75,6 +75,7 @@ class ArticleController extends Controller
             'excerpt_ar' => ['nullable', 'string', 'max:1000'],
             'content_ar' => ['nullable', 'string', 'max:20000'],
             'title' => ['required', 'string', 'max:255'],
+            'direction_id' => ['nullable', 'exists:directions,id'],
             'category' => ['nullable', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:1000'],
             'content' => ['required', 'string', 'max:20000'],

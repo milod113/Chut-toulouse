@@ -14,12 +14,15 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 class ChangeRequestController extends Controller
 {
     /**
-     * L’administrateur voit toutes les demandes ; un chef voit celles de son service.
+     * L’administrateur voit toutes les demandes ; les autres comptes voient les leurs.
      */
     public function index(Request $request): View
     {
-        $query = ChangeRequest::with('service', 'user')
-            ->when($request->user()->cannot('admin'), fn ($q) => $q->where('service_id', $request->user()->service_id));
+        $user = $request->user();
+        $query = ChangeRequest::with('service', 'direction', 'user')
+            ->when($user->cannot('admin'), fn ($q) => $user->service_id
+                ? $q->where('service_id', $user->service_id)
+                : $q->where('direction_id', $user->direction_id));
 
         return view('admin.changes.index', [
             'pending' => (clone $query)->pending()->oldest('id')->get(),
@@ -47,7 +50,7 @@ class ChangeRequestController extends Controller
 
     public function cancel(ChangeRequest $change): RedirectResponse
     {
-        Gate::authorize('manage-service', $change->service);
+        Gate::authorize('manage-change', $change);
         abort_unless($change->isPending(), 409);
 
         $change->delete();
@@ -57,7 +60,7 @@ class ChangeRequestController extends Controller
 
     public function file(ChangeRequest $change, string $field): StreamedResponse
     {
-        Gate::authorize('manage-service', $change->service);
+        Gate::authorize('manage-change', $change);
         $path = $change->files[$field] ?? null;
         abort_unless($path && Storage::disk('local')->exists($path), 404);
 

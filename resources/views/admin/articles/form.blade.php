@@ -4,6 +4,7 @@
 @section('content')
 <x-admin.form resource="articles" :model="$article" title="actualité">
     <x-admin.field name="title" label="Titre" :value="$article->title" required />
+    <x-admin.field name="direction_id" label="Direction concernée (facultatif)" type="select" :options="\App\Models\Direction::orderBy('name')->pluck('name', 'id')" :value="$article->direction_id" />
     <x-admin.field name="category" label="Catégorie" :value="$article->category" />
     <x-admin.field name="published_at" label="Date de publication" type="date" :value="$article->published_at?->format('Y-m-d') ?? now()->format('Y-m-d')" required />
     <x-admin.field name="image" label="Image" :value="$article->image" type="select" :options="$images" required />

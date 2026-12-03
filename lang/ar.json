@@ -203,5 +203,19 @@
     "Votre message est trop court.": "رسالتكم قصيرة جداً.",
     "Ce texte est trop long.": "النص طويل جداً.",
     "Ce choix n’est pas valide.": "هذا الاختيار غير صحيح.",
-    "Votre accord est nécessaire pour envoyer le message.": "موافقتكم ضرورية لإرسال الرسالة."
+    "Votre accord est nécessaire pour envoyer le message.": "موافقتكم ضرورية لإرسال الرسالة.",
+    "Nos directions": "مديرياتنا",
+    "L’organisation administrative de l’hôpital.": "التنظيم الإداري للمستشفى.",
+    "Organisation": "التنظيم",
+    "Équipe": "الطاقم",
+    "Documents": "الوثائق",
+    "Galerie photos": "معرض الصور",
+    "Direction": "المديرية",
+    "Horaires de réception": "أوقات الاستقبال",
+    "Responsable": "المسؤول",
+    "Note": "مذكرة",
+    "Circulaire": "منشور وزاري",
+    "Rapport": "تقرير",
+    "Formulaire": "استمارة",
+    "Autre document": "وثيقة أخرى"
 }

@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Direction;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -41,6 +42,16 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'service_id' => $service->id,
+        ]);
+    }
+
+    /**
+     * Indicate that the user manages a single direction.
+     */
+    public function managerOf(Direction $direction): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'direction_id' => $direction->id,
         ]);
     }
 

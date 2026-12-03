@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Admin\Concerns;
 
 use App\Models\ChangeRequest;
+use App\Models\Direction;
 use App\Models\Service;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -22,14 +24,18 @@ trait RequestsApproval
      * @param  array<string, UploadedFile>  $uploads
      * @param  array<string, array{label: string, options?: array<mixed>}>  $fields
      */
-    private function submitForApproval(Request $request, Service $service, string $section, ?Model $record, array $data, array $uploads, array $fields): bool
+    private function submitForApproval(Request $request, Service|Direction $owner, string $section, ?Model $record, array $data, array $uploads, array $fields): bool
     {
         $isNew = $record === null;
-        $normalize = fn (mixed $value): string => str_replace("\r\n", "\n", (string) (is_bool($value) ? (int) $value : $value));
+        $normalize = fn (mixed $value): string => str_replace("\r\n", "\n", (string) match (true) {
+            is_bool($value) => (int) $value,
+            $value instanceof DateTimeInterface => $value->format('Y-m-d'),
+            default => $value,
+        });
 
         $payload = $isNew ? $data : array_filter($data, fn (mixed $value, string $field): bool => $normalize($value) !== $normalize($record->getAttribute($field)), ARRAY_FILTER_USE_BOTH);
 
-        $pending = $isNew ? null : ChangeRequest::pending()->where(['service_id' => $service->id, 'section' => $section, 'record_id' => $record->getKey()])->first();
+        $pending = $isNew ? null : ChangeRequest::pending()->where([$owner->getForeignKey() => $owner->getKey(), 'section' => $section, 'record_id' => $record->getKey()])->first();
         $files = $pending?->action === 'update' ? ($pending->files ?? []) : [];
 
         foreach ($uploads as $field => $file) {
@@ -52,7 +58,11 @@ trait RequestsApproval
                 return (string) ($fields[$field]['options'][$value] ?? '');
             }
 
-            return is_bool($value) ? ($value ? 'Oui' : 'Non') : (string) $value;
+            return match (true) {
+                is_bool($value) => $value ? 'Oui' : 'Non',
+                $value instanceof DateTimeInterface => $value->format('d/m/Y'),
+                default => (string) $value,
+            };
         };
 
         $summary = [];
@@ -70,12 +80,12 @@ trait RequestsApproval
         }
 
         $attributes = [
-            'service_id' => $service->id,
+            $owner->getForeignKey() => $owner->getKey(),
             'user_id' => $request->user()->id,
             'section' => $section,
             'record_id' => $record?->getKey(),
             'action' => $isNew ? 'create' : 'update',
-            'subject' => $this->subjectOf($record, $data, $service, $section),
+            'subject' => $this->subjectOf($record, $data, $owner, $section),
             'payload' => $payload,
             'files' => $files,
             'summary' => $summary,
@@ -86,28 +96,28 @@ trait RequestsApproval
         return true;
     }
 
-    private function requestDeletion(Request $request, Service $service, string $section, Model $record): void
+    private function requestDeletion(Request $request, Service|Direction $owner, string $section, Model $record): void
     {
         // Une suppression remplace toute modification encore en attente sur la même fiche.
-        ChangeRequest::pending()->where(['service_id' => $service->id, 'section' => $section, 'record_id' => $record->getKey()])->get()->each->delete();
+        ChangeRequest::pending()->where([$owner->getForeignKey() => $owner->getKey(), 'section' => $section, 'record_id' => $record->getKey()])->get()->each->delete();
 
         ChangeRequest::create([
-            'service_id' => $service->id,
+            $owner->getForeignKey() => $owner->getKey(),
             'user_id' => $request->user()->id,
             'section' => $section,
             'record_id' => $record->getKey(),
             'action' => 'delete',
-            'subject' => $this->subjectOf($record, [], $service, $section),
+            'subject' => $this->subjectOf($record, [], $owner, $section),
         ]);
     }
 
     /**
      * @param  array<string, mixed>  $data
      */
-    private function subjectOf(?Model $record, array $data, Service $service, string $section): string
+    private function subjectOf(?Model $record, array $data, Service|Direction $owner, string $section): string
     {
         if ($section === ChangeRequest::PRESENTATION) {
-            return $service->name;
+            return $owner->name;
         }
 
         $source = [...($record?->getAttributes() ?? []), ...$data];
@@ -118,10 +128,10 @@ trait RequestsApproval
     /**
      * Les valeurs en attente, pour que le formulaire reprenne la dernière saisie du chef.
      */
-    private function withPendingValues(Request $request, Service $service, string $section, Model $record): Model
+    private function withPendingValues(Request $request, Service|Direction $owner, string $section, Model $record): Model
     {
         if ($record->exists && $request->user()->cannot('admin')) {
-            $pending = ChangeRequest::pending()->where(['service_id' => $service->id, 'section' => $section, 'record_id' => $record->getKey(), 'action' => 'update'])->first();
+            $pending = ChangeRequest::pending()->where([$owner->getForeignKey() => $owner->getKey(), 'section' => $section, 'record_id' => $record->getKey(), 'action' => 'update'])->first();
             $record->fill($pending?->payload ?? []);
         }
 

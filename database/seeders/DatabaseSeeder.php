@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             ServiceSeeder::class,
             PractitionerSeeder::class,
             ArticleSeeder::class,
+            DirectionSeeder::class,
             PageSeeder::class,
             ArabicContentSeeder::class,
             GeneralSurgerySeeder::class,

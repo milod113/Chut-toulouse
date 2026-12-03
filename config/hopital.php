@@ -81,6 +81,7 @@ return [
         "L'hôpital" => [
             'Découvrir' => [
                 'Qui sommes-nous ?' => '/a-propos',
+                'Nos directions' => '/directions',
                 'Actualités' => '/actualites',
                 'Recrutement' => '/pages/recrutement',
             ],

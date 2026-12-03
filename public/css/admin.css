@@ -32,6 +32,7 @@
 .admin-table tr.is-new td { font-weight: 600; }
 .admin-message { white-space: pre-line; overflow-wrap: anywhere; padding: 16px; background: var(--tint); }
 .admin-delete { margin-top: 24px; }
+.admin-thumb { width: 72px; height: 54px; object-fit: cover; }
 .admin-arabic { display: grid; gap: 16px; margin: 0; padding: 20px; border: 1px solid var(--border); }
 .admin-arabic legend { padding: 0 8px; font-weight: 600; color: var(--primary); }
 .admin-help { margin: -8px 0 0; font-size: 14px; color: var(--muted); }

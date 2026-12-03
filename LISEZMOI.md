@@ -64,6 +64,12 @@ Le formulaire `/contact` enregistre les messages, lisibles dans `/admin` → Mes
 Les données sont chiffrées avec `APP_KEY` : **sauvegardez cette clé**, sans elle les messages sont illisibles.
 Aucun e-mail n’est envoyé et rien n’est effacé automatiquement.
 
+## Directions
+
+`/directions` sur le site, `/admin` → Directions : présentation, organisation, équipe, actualités, documents et galerie.
+Un compte peut être rattaché à une direction ; ses saisies attendent la validation de l’administrateur.
+Départ : `php artisan db:seed --class=DirectionSeeder` (trame à valider avec l’organigramme réel).
+
 ## Pages
 
 | URL | Contenu |

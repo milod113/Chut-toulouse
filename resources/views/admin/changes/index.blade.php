@@ -10,7 +10,7 @@
 @forelse ($pending as $change)
     <article class="admin-card admin-change">
         <h2>{{ \App\Models\ChangeRequest::ACTIONS[$change->action] }} · {{ \App\Models\ChangeRequest::SECTIONS[$change->section] }} : {{ $change->subject }}</h2>
-        <p class="admin-help">{{ $change->service->name }}, envoyée par {{ $change->user?->name ?? 'compte supprimé' }} le {{ $change->updated_at->timezone('Africa/Algiers')->format('d/m/Y à H:i') }}</p>
+        <p class="admin-help">{{ $change->owner()->name }}, envoyée par {{ $change->user?->name ?? 'compte supprimé' }} le {{ $change->updated_at->timezone('Africa/Algiers')->format('d/m/Y à H:i') }}</p>
 
         @if ($change->action === 'delete')
             <p><strong>Demande de suppression</strong> de cet élément.</p>
@@ -34,7 +34,7 @@
         @endif
 
         @foreach ($change->files ?? [] as $field => $path)
-            <p><a href="{{ route('admin.changes.file', [$change, $field]) }}" target="_blank" rel="noopener">Voir le fichier proposé ({{ $field === 'photo' ? 'photo' : 'PDF' }})</a></p>
+            <p><a href="{{ route('admin.changes.file', [$change, $field]) }}" target="_blank" rel="noopener">Voir le fichier proposé ({{ in_array($field, ['photo', 'image'], true) ? 'photo' : 'PDF' }})</a></p>
         @endforeach
 
         <div class="admin-change__actions">
@@ -65,12 +65,12 @@
     <h2 class="admin-subtitle">Dernières décisions</h2>
     <div class="admin-table-wrap">
         <table class="admin-table">
-            <thead><tr><th>Date</th><th>Service</th><th>Demande</th><th>Décision</th><th>Motif</th></tr></thead>
+            <thead><tr><th>Date</th><th>Service ou direction</th><th>Demande</th><th>Décision</th><th>Motif</th></tr></thead>
             <tbody>
                 @foreach ($reviewed as $change)
                     <tr>
                         <td>{{ $change->reviewed_at?->timezone('Africa/Algiers')->format('d/m/Y') }}</td>
-                        <td>{{ $change->service->name }}</td>
+                        <td>{{ $change->owner()->name }}</td>
                         <td>{{ \App\Models\ChangeRequest::ACTIONS[$change->action] }} · {{ $change->subject }}</td>
                         <td>{{ \App\Models\ChangeRequest::STATUSES[$change->status] }}</td>
                         <td>{{ $change->reason }}</td>

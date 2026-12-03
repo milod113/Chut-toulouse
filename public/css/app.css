@@ -319,6 +319,14 @@ html[dir="rtl"] .icon--arrow, html[dir="rtl"] .icon--arrow-right { scale: -1 1; 
 .person__text span { font-size: 14px; color: var(--muted); }
 .unit .person__text span { color: rgba(255, 255, 255, .8); }
 
+.service .service-heading { margin-bottom: 24px; }
+.service .album__title { margin: 28px 0 14px; font-size: 19px; font-weight: 500; color: var(--primary); }
+.album__title small { margin-inline-start: 10px; font-size: 14px; font-weight: 300; color: var(--muted); }
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery figcaption { margin-top: 6px; font-size: 14px; color: var(--muted); }
+.service-end { height: 72px; }
 .service > .service-urgent { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 72px; margin-bottom: 72px; padding-block: 8px; padding-inline: 24px; }
 .service-urgent { border-inline-start: 4px solid #9E1B14; }
 .service-urgent a { color: #9E1B14; font-weight: 600; }

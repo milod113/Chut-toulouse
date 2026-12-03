@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Models\Announcement;
 use App\Models\ChangeRequest;
 use App\Models\ContactMessage;
+use App\Models\Direction;
 use App\Models\QuickLink;
 use App\Models\Service;
 use App\Models\User;
@@ -24,8 +25,12 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::define('admin', fn (User $user): bool => $user->is_admin === true);
         // Accès à l’espace d’administration : administrateur ou chef de service.
-        Gate::define('panel', fn (User $user): bool => $user->is_admin === true || $user->service_id !== null);
+        Gate::define('panel', fn (User $user): bool => $user->is_admin === true || $user->service_id !== null || $user->direction_id !== null);
         Gate::define('manage-service', fn (User $user, Service $service): bool => $user->is_admin === true || $user->service_id === $service->id);
+        Gate::define('manage-direction', fn (User $user, Direction $direction): bool => $user->is_admin === true || $user->direction_id === $direction->id);
+        Gate::define('manage-change', fn (User $user, ChangeRequest $change): bool => $user->is_admin === true
+            || ($change->service_id !== null && $user->service_id === $change->service_id)
+            || ($change->direction_id !== null && $user->direction_id === $change->direction_id));
 
         View::composer('partials.announcements', function ($view) {
             $order = array_flip(Announcement::LEVELS);

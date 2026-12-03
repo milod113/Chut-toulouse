@@ -5,6 +5,12 @@ use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ChangeRequestController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\DirectionController as AdminDirectionController;
+use App\Http\Controllers\Admin\DirectionSections\DocumentController;
+use App\Http\Controllers\Admin\DirectionSections\MemberController;
+use App\Http\Controllers\Admin\DirectionSections\NewsController;
+use App\Http\Controllers\Admin\DirectionSections\PhotoController;
+use App\Http\Controllers\Admin\DirectionSections\UnitController as DirectionUnitController;
 use App\Http\Controllers\Admin\EstablishmentController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
@@ -18,6 +24,7 @@ use App\Http\Controllers\Admin\ServiceSections\UnitController;
 use App\Http\Controllers\Admin\ServiceSections\WorkController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DirectionController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +46,8 @@ Route::get('/langue/{locale}', function (string $locale) {
 })->whereIn('locale', ['fr', 'ar'])->name('locale');
 Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
+Route::get('/directions', [DirectionController::class, 'index'])->name('directions.index');
+Route::get('/directions/{direction}', [DirectionController::class, 'show'])->name('directions.show');
 Route::view('/credits-photos', 'pages.credits')->name('credits');
 Route::get('/plan-du-site', [PageController::class, 'sitemap'])->name('sitemap');
 Route::get('/pages/{page}', [PageController::class, 'show'])->name('pages.show');
@@ -63,6 +72,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('/demandes/{change}', [ChangeRequestController::class, 'cancel'])->name('changes.cancel');
         Route::get('/demandes/{change}/fichier/{field}', [ChangeRequestController::class, 'file'])->name('changes.file');
 
+        // Une direction n’accède qu’à sa propre fiche
+        Route::middleware('can:manage-direction,direction')->group(function () {
+            Route::resource('directions', AdminDirectionController::class)->only('edit', 'update');
+
+            foreach (['units' => DirectionUnitController::class, 'members' => MemberController::class, 'news' => NewsController::class, 'documents' => DocumentController::class, 'photos' => PhotoController::class] as $section => $controller) {
+                Route::resource("directions.{$section}", $controller)->except('show')->parameters([$section => 'record']);
+            }
+        });
+
         // Un chef de service n’accède qu’à son propre service
         Route::middleware('can:manage-service,service')->group(function () {
             Route::resource('services', ServiceController::class)->only('edit', 'update');
@@ -81,6 +99,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('practitioners', PractitionerController::class)->except('show');
         Route::resource('establishments', EstablishmentController::class)->except('show');
         Route::resource('users', UserController::class)->except('show');
+        Route::resource('directions', AdminDirectionController::class)->only('index', 'create', 'store', 'destroy');
         Route::resource('announcements', AnnouncementController::class)->except('show');
         Route::resource('messages', ContactMessageController::class)->only('index', 'show', 'update', 'destroy');
         Route::post('/demandes/{change}/approuver', [ChangeRequestController::class, 'approve'])->name('changes.approve');

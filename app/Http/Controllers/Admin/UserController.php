@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Direction;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -13,13 +14,13 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
 
 /**
- * Comptes des chefs de service. Les comptes administrateurs ne se gèrent qu’en ligne de commande.
+ * Comptes des chefs de service et des directions. Les comptes administrateurs ne se gèrent qu’en ligne de commande.
  */
 class UserController extends Controller
 {
     public function index(): View
     {
-        return view('admin.users.index', ['users' => User::with('service')->where('is_admin', false)->orderBy('name')->paginate(20)]);
+        return view('admin.users.index', ['users' => User::with('service', 'direction')->where('is_admin', false)->orderBy('name')->paginate(20)]);
     }
 
     public function create(): View
@@ -64,7 +65,11 @@ class UserController extends Controller
 
     private function form(User $user): View
     {
-        return view('admin.users.form', ['user' => $user, 'services' => Service::orderBy('name')->pluck('name', 'id')]);
+        return view('admin.users.form', [
+            'user' => $user,
+            'services' => Service::orderBy('name')->pluck('name', 'id'),
+            'directions' => Direction::orderBy('name')->pluck('name', 'id'),
+        ]);
     }
 
     /**
@@ -72,12 +77,18 @@ class UserController extends Controller
      */
     private function validated(Request $request, User $user): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user)],
-            'service_id' => ['required', 'exists:services,id'],
+            'service_id' => ['nullable', 'required_without:direction_id', 'prohibits:direction_id', 'exists:services,id'],
+            'direction_id' => ['nullable', 'exists:directions,id'],
             'password' => [$user->exists ? 'nullable' : 'required', 'string', Password::min(10)],
-        ], attributes: ['name' => 'Nom', 'email' => 'Adresse e-mail', 'service_id' => 'Service', 'password' => 'Mot de passe']);
+        ], messages: [
+            'service_id.required_without' => 'Choisissez un service ou une direction.',
+            'service_id.prohibits' => 'Choisissez un service ou une direction, pas les deux.',
+        ], attributes: ['name' => 'Nom', 'email' => 'Adresse e-mail', 'service_id' => 'Service', 'direction_id' => 'Direction', 'password' => 'Mot de passe']);
+
+        return [...$data, 'service_id' => $data['service_id'] ?? null, 'direction_id' => $data['direction_id'] ?? null];
     }
 
     /**

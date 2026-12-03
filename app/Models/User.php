@@ -27,6 +27,14 @@ class User extends Authenticatable
     }
 
     /**
+     * La direction que ce compte peut modifier.
+     */
+    public function direction(): BelongsTo
+    {
+        return $this->belongsTo(Direction::class);
+    }
+
+    /**
      * Get the attributes that should be cast.
      *
      * @return array<string, string>

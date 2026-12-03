@@ -10,6 +10,7 @@
         <ul>
             <li><a href="{{ route('home') }}">{{ __('Accueil') }}</a></li>
             <li><a href="{{ route('about') }}">{{ __('Qui sommes-nous ?') }}</a></li>
+            <li><a href="{{ route('directions.index') }}">{{ __('Nos directions') }}</a></li>
             <li><a href="{{ route('services.index') }}">{{ __('Services médicaux') }}</a></li>
             <li><a href="{{ route('practitioners') }}">{{ __('Professionnels de santé') }}</a></li>
             <li><a href="{{ route('establishments.index') }}">{{ __('Établissements') }}</a></li>

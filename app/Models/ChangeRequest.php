@@ -19,6 +19,10 @@ class ChangeRequest extends Model
 
     public const SECTIONS = [
         self::PRESENTATION => 'Présentation',
+        'members' => 'Équipe',
+        'news' => 'Actualités',
+        'documents' => 'Documents',
+        'photos' => 'Galerie',
         'units' => 'Unités',
         'practitioners' => 'Personnel',
         'acts' => 'Actes',
@@ -26,11 +30,14 @@ class ChangeRequest extends Model
         'publications' => 'Publications',
     ];
 
+    /** Champs rattachant une fiche à une autre : nom du champ => relation du propriétaire. */
+    private const LINKS = ['unit_id' => 'units', 'chief_id' => 'practitioners', 'direction_unit_id' => 'units', 'head_id' => 'members', 'director_id' => 'members'];
+
     public const ACTIONS = ['create' => 'Ajout', 'update' => 'Modification', 'delete' => 'Suppression'];
 
     public const STATUSES = ['pending' => 'En attente', 'approved' => 'Approuvée', 'rejected' => 'Refusée'];
 
-    protected $fillable = ['service_id', 'user_id', 'section', 'record_id', 'action', 'subject', 'payload', 'files', 'summary', 'status', 'reason', 'reviewed_at'];
+    protected $fillable = ['direction_id', 'service_id', 'user_id', 'section', 'record_id', 'action', 'subject', 'payload', 'files', 'summary', 'status', 'reason', 'reviewed_at'];
 
     protected $casts = ['payload' => 'array', 'files' => 'array', 'summary' => 'array', 'reviewed_at' => 'datetime'];
 
@@ -52,6 +59,19 @@ class ChangeRequest extends Model
         return $this->belongsTo(Service::class);
     }
 
+    public function direction(): BelongsTo
+    {
+        return $this->belongsTo(Direction::class);
+    }
+
+    /**
+     * Le service ou la direction que la demande modifie.
+     */
+    public function owner(): Service|Direction
+    {
+        return $this->direction_id ? $this->direction : $this->service;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -63,15 +83,15 @@ class ChangeRequest extends Model
     }
 
     /**
-     * La fiche visée, toujours cherchée à travers son service.
+     * La fiche visée, toujours cherchée à travers son service ou sa direction.
      */
     public function target(): ?Model
     {
         if ($this->section === self::PRESENTATION) {
-            return $this->service;
+            return $this->owner();
         }
 
-        return $this->record_id ? $this->service->{$this->section}()->find($this->record_id) : null;
+        return $this->record_id ? $this->owner()->{$this->section}()->find($this->record_id) : null;
     }
 
     /**
@@ -91,8 +111,8 @@ class ChangeRequest extends Model
             if ($this->action === 'delete') {
                 $target->delete();
             } else {
-                $data = [...$this->payloadForService(), ...$this->publishFiles($target)];
-                $this->action === 'create' ? $this->service->{$this->section}()->create($data) : $target->update($data);
+                $data = [...$this->payloadWithValidLinks(), ...$this->publishFiles($target)];
+                $this->action === 'create' ? $this->owner()->{$this->section}()->create($data) : $target->update($data);
             }
 
             $this->update(['status' => 'approved', 'files' => null, 'reviewed_at' => now()]);
@@ -113,20 +133,18 @@ class ChangeRequest extends Model
     }
 
     /**
-     * Une unité ou un chef supprimé depuis la demande ne doit pas être rattaché.
+     * Une unité ou un responsable supprimé depuis la demande ne doit pas être rattaché.
      *
      * @return array<string, mixed>
      */
-    private function payloadForService(): array
+    private function payloadWithValidLinks(): array
     {
         $data = $this->payload ?? [];
 
-        if (! empty($data['unit_id']) && ! $this->service->units()->whereKey($data['unit_id'])->exists()) {
-            $data['unit_id'] = null;
-        }
-
-        if (! empty($data['chief_id']) && ! $this->service->practitioners()->whereKey($data['chief_id'])->exists()) {
-            $data['chief_id'] = null;
+        foreach (self::LINKS as $field => $relation) {
+            if (! empty($data[$field]) && ! $this->owner()->{$relation}()->whereKey($data[$field])->exists()) {
+                $data[$field] = null;
+            }
         }
 
         return $data;
