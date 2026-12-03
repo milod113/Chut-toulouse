@@ -24,6 +24,7 @@ class ServiceSeeder extends Seeder
             ['Pneumo-phtisiologie', 'Médecine'],
             ['Gynécologie-obstétrique', 'Femme-mère-enfant'],
             ['Imagerie médicale', 'Imagerie'],
+            ['Hématologie', 'Médecine'],
         ];
 
         $establishmentId = Establishment::value('id');

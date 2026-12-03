@@ -98,6 +98,19 @@ class ServiceStarterSeeder extends Seeder
                     ['Hospitalisation', 'وحدة الاستشفاء', [['Suivi pendant le traitement', 'المتابعة أثناء العلاج']]],
                 ],
             ],
+            'hematologie' => [
+                'description' => [
+                    'Le service d’hématologie prend en charge les maladies du sang, de la moelle osseuse et des ganglions : anémies, troubles de la coagulation, leucémies et lymphomes.',
+                    'تتكفل مصلحة أمراض الدم بأمراض الدم ونخاع العظم والعقد اللمفاوية: فقر الدم، اضطرابات التخثر، ابيضاض الدم والأورام اللمفاوية.',
+                ],
+                'missions' => ['Diagnostic et traitement des maladies du sang.'.$training, 'تشخيص أمراض الدم وعلاجها.'.$trainingArabic],
+                'units' => [
+                    ['Consultation d’hématologie', 'وحدة فحوصات أمراض الدم', [['Consultation d’hématologie', 'فحص أمراض الدم']]],
+                    ['Hôpital de jour', 'مستشفى النهار', [['Transfusion sanguine', 'نقل الدم'], ['Séance de chimiothérapie', 'حصة العلاج الكيميائي']]],
+                    ['Laboratoire d’hématologie', 'مخبر أمراض الدم', [['Hémogramme (numération de la formule sanguine)', 'تعداد خلايا الدم'], ['Myélogramme', 'فحص نخاع العظم']]],
+                    ['Hospitalisation', 'وحدة الاستشفاء', []],
+                ],
+            ],
             'cardiologie' => [
                 'description' => [
                     'Le service de cardiologie prend en charge les maladies du cœur et des vaisseaux, en consultation, aux urgences et en hospitalisation.',
