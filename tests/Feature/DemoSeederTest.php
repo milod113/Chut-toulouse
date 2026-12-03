@@ -12,6 +12,7 @@ use App\Models\Service;
 use App\Models\User;
 use Database\Seeders\DemoCardiologySeeder;
 use Database\Seeders\DemoGeneralSurgerySeeder;
+use Database\Seeders\DemoHematologySeeder;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -97,6 +98,15 @@ class DemoSeederTest extends TestCase
         $this->assertSame([$chief->id], Practitioner::pluck('id')->all());
         $this->assertSame($chief->id, $service->fresh()->chief_id);
         $this->assertSame([], Storage::disk('public')->allFiles());
+    }
+
+    public function test_the_hematology_demo_fills_the_service(): void
+    {
+        $this->seed(DemoHematologySeeder::class);
+
+        $service = Service::where('slug', 'hematologie')->firstOrFail();
+        $this->assertSame([15, 9, 4, 4, 3], [$service->practitioners()->count(), $service->acts()->count(), $service->works()->count(), $service->publications()->count(), $service->photos()->count()]);
+        $this->get('/services/hematologie')->assertOk()->assertSee('Hafida Bendahmane')->assertSee('Saignée thérapeutique');
     }
 
     public function test_removing_examples_keeps_real_records(): void
