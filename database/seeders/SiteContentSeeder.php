@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\CoreValue;
 use App\Models\HomeCard;
 use App\Models\MenuItem;
 use App\Models\QuickLink;
@@ -16,8 +17,44 @@ class SiteContentSeeder extends Seeder
     public function run(): void
     {
         $this->seedMenu();
+        $this->seedValues();
         $this->completeCards();
         $this->completeQuickLinks();
+    }
+
+    /**
+     * Valeurs proposées au départ : la direction les valide ou les remplace.
+     */
+    private function seedValues(): void
+    {
+        if (CoreValue::exists()) {
+            return;
+        }
+
+        $values = [
+            ['Accueil', 'الاستقبال', 'users',
+                ['Je me présente par mon nom et ma fonction.', 'J’oriente la personne qui cherche son chemin.', 'J’informe de l’attente et de ses raisons.'],
+                ['أقدم نفسي باسمي ووظيفتي.', 'أوجه من يبحث عن طريقه.', 'أُعلم بمدة الانتظار وأسبابها.']],
+            ['Respect et dignité', 'الاحترام والكرامة', 'heart',
+                ['Je protège l’intimité pendant les soins.', 'Je respecte le secret médical.', 'Je parle avec politesse au patient et à sa famille.'],
+                ['أحمي خصوصية المريض أثناء العلاج.', 'أحترم السر الطبي.', 'أخاطب المريض وعائلته بأدب.']],
+            ['Écoute', 'الإصغاء', 'mail',
+                ['J’explique avec des mots simples, en arabe ou en français.', 'Je laisse le temps de poser des questions.', 'Je prends au sérieux les remarques et les réclamations.'],
+                ['أشرح بكلمات بسيطة، بالعربية أو الفرنسية.', 'أترك الوقت لطرح الأسئلة.', 'آخذ الملاحظات والشكاوى بجدية.']],
+            ['Responsabilité', 'المسؤولية', 'document',
+                ['Je respecte les règles d’hygiène et de sécurité.', 'Je signale une erreur pour qu’elle ne se reproduise pas.', 'Je demande de l’aide quand la situation l’exige.'],
+                ['ألتزم بقواعد النظافة والسلامة.', 'أبلّغ عن الخطأ حتى لا يتكرر.', 'أطلب المساعدة عندما يقتضي الأمر.']],
+            ['Équité', 'الإنصاف', 'grid',
+                ['Chaque patient est pris en charge selon son état.', 'Personne n’est écarté pour son origine, ses moyens ou son handicap.', 'Je facilite l’accès des personnes âgées et à mobilité réduite.'],
+                ['يُتكفل بكل مريض حسب حالته.', 'لا يُستبعد أحد بسبب أصله أو إمكانياته أو إعاقته.', 'أسهّل وصول المسنين وذوي الحركة المحدودة.']],
+        ];
+
+        foreach ($values as $position => [$name, $nameArabic, $icon, $behaviours, $behavioursArabic]) {
+            CoreValue::create([
+                'name' => $name, 'name_ar' => $nameArabic, 'icon' => $icon, 'sort_order' => $position + 1,
+                'behaviours' => implode("\n", $behaviours), 'behaviours_ar' => implode("\n", $behavioursArabic),
+            ]);
+        }
     }
 
     private function seedMenu(): void
@@ -159,6 +196,7 @@ class SiteContentSeeder extends Seeder
                 ],
                 'Découvrir' => [
                     'Qui sommes-nous ?' => '/a-propos',
+                    'Nos valeurs' => '/nos-valeurs',
                     'Nos directions' => '/directions',
                     'Actualités' => '/actualites',
                     'Recrutement' => '/pages/recrutement',

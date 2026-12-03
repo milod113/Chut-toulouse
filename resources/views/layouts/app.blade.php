@@ -10,7 +10,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family={{ app()->isLocale('ar') ? 'Readex+Pro' : 'Lexend' }}:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=21">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=22">
+    {{-- Appliqué avant l’affichage, pour éviter un clignotement. --}}
+    <script>try { if (localStorage.getItem('contraste') === 'eleve') { document.documentElement.classList.add('contrast'); } } catch (error) {}</script>
 </head>
 <body>
     <a class="skip-link" href="#contenu">{{ __('Aller au contenu') }}</a>
@@ -25,6 +27,6 @@
     @include('partials.footer')
     @include('partials.mobile-bar')
 
-    <script src="{{ asset('js/app.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/app.js') }}?v=2" defer></script>
 </body>
 </html>

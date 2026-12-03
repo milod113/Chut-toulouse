@@ -44,7 +44,7 @@ button { font: inherit; cursor: pointer; }
 .topbar { background: var(--primary); color: #fff; font-size: 14px; }
 .topbar__inner { display: flex; justify-content: space-between; align-items: center; min-height: 40px; }
 .topbar__phone { display: inline-flex; align-items: center; gap: 6px; }
-.topbar__links { list-style: none; display: flex; gap: 24px; margin: 0; padding: 0; }
+.topbar__links { list-style: none; display: flex; align-items: center; gap: 24px; margin: 0; padding: 0; }
 .topbar__links a { text-decoration: none; opacity: .9; }
 .topbar__links a:hover { opacity: 1; text-decoration: underline; }
 
@@ -581,3 +581,53 @@ body.no-scroll { overflow: hidden; }
     .directory__group h2 { font-size: 22px; }
 }
 
+/* Vision et valeurs ------------------------------------------------------ */
+.values { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 32px 64px; align-items: start; padding-top: 48px; padding-bottom: 80px; }
+.values__vision { margin: 0 0 40px; padding-block: 40px; padding-inline: 40px 56px; background: var(--primary); color: #fff; font-size: clamp(22px, 2.8vw, 32px); font-weight: 300; line-height: 1.45; border-end-end-radius: 64px; }
+.values__commitments { margin-bottom: 48px; }
+.values__heading { margin: 0; padding-bottom: 12px; font-size: 28px; font-weight: 500; color: var(--primary); border-bottom: 2px solid var(--primary); }
+.value { display: grid; grid-template-columns: minmax(0, 230px) minmax(0, 1fr); gap: 16px 32px; padding: 28px 0; border-bottom: 1px solid var(--border); }
+.value h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin: 0; font-size: 23px; font-weight: 500; line-height: 1.25; color: var(--primary); }
+.value h3 .icon { color: var(--secondary); }
+.value ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.value li { padding-inline-start: 18px; border-inline-start: 4px solid var(--accent); }
+.values__side, .side-stack { display: grid; gap: 20px; align-content: start; }
+.values__side { position: sticky; top: 112px; }
+.values__side .btn[hidden] { display: none; }
+.section-nav__title { margin: 0 0 4px; font-size: 14px; font-weight: 600; color: var(--secondary); }
+.section-nav ul { list-style: none; margin: 0; padding: 0; }
+.section-nav a { display: block; padding-block: 10px; padding-inline: 14px 0; border-bottom: 1px solid var(--border); border-inline-start: 4px solid transparent; color: var(--primary); text-decoration: none; }
+.section-nav a:hover { text-decoration: underline; }
+.section-nav a[aria-current] { border-inline-start-color: var(--secondary); background: var(--tint); font-weight: 600; }
+
+@media (max-width: 900px) {
+    .values { grid-template-columns: minmax(0, 1fr); padding-top: 32px; }
+    .values__side { position: static; }
+    .values__vision { padding: 28px 24px; border-end-end-radius: 40px; }
+    .value { grid-template-columns: minmax(0, 1fr); }
+    .value h3 { flex-direction: row; align-items: center; }
+}
+
+/* Contraste élevé -------------------------------------------------------- */
+.topbar__contrast { padding: 2px 10px; background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px; font-size: 13px; }
+.topbar__contrast[aria-pressed=true] { background: #fff; color: #000; }
+.mobile-menu__contrast { margin: 20px 0; padding: 12px 18px; background: #fff; color: var(--primary); border: 2px solid var(--primary); border-radius: 999px; }
+.mobile-menu__contrast[aria-pressed=true] { background: var(--primary); color: #fff; }
+[data-contrast][hidden] { display: none; }
+
+html.contrast { --primary: #00294F; --primary-dark: #000000; --secondary: #2C3D00; --accent: #E4FF6B; --text: #000000; --muted: #1A1A1A; --tint: #FFFFFF; --border: #333333; }
+html.contrast main a:not(.btn):not(.home-card):not(.quick-link) { text-decoration: underline; text-underline-offset: 3px; }
+html.contrast :focus-visible { outline: 4px solid #C2185B; outline-offset: 2px; }
+html.contrast .section--tint, html.contrast .page-header { border-block: 2px solid var(--border); }
+html.contrast .site-footer a, html.contrast .section--dark a { text-decoration: underline; }
+html.contrast .service-hero--photo { background: var(--primary); }
+
+/* Impression ------------------------------------------------------------- */
+@media print {
+    .announcements, .topbar, .site-header, .site-footer, .mobile-bar, .overlay-panel, .breadcrumb, .values__side, .skip-link { display: none !important; }
+    body { color: #000; }
+    .page-header { background: none; padding: 0 0 12px; }
+    .values { display: block; padding: 0; }
+    .values__vision { background: none; color: #000; border: 2px solid #000; padding: 16px; font-size: 18px; }
+    .value { break-inside: avoid; padding: 14px 0; }
+}

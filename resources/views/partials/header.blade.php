@@ -5,6 +5,7 @@
             @foreach ($topLinks as $link)
                 <li><a href="{{ $link->url }}">{{ $link->translated('label') }}</a></li>
             @endforeach
+            <li>@include('partials.contrast', ['class' => 'topbar__contrast'])</li>
             <li>@include('partials.language', ['class' => 'topbar__lang'])</li>
         </ul>
     </div>
@@ -79,6 +80,7 @@
                     @endforeach
                 </details>
             @endforeach
+            @include('partials.contrast', ['class' => 'mobile-menu__contrast'])
             <ul class="mobile-menu__extra">
                 @foreach ($topLinks as $link)
                     <li><a href="{{ $link->url }}">{{ $link->translated('label') }}</a></li>

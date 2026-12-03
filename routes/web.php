@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\ChangeRequestController;
 use App\Http\Controllers\Admin\ContactMessageController;
+use App\Http\Controllers\Admin\CoreValueController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DirectionController as AdminDirectionController;
 use App\Http\Controllers\Admin\DirectionSections\CompetitionController;
@@ -64,6 +65,7 @@ Route::get('/appels-d-offres', [NoticeController::class, 'index'])->defaults('ki
 Route::get('/concours', [NoticeController::class, 'index'])->defaults('kind', 'competition')->name('competitions.index');
 Route::get('/formations', [NoticeController::class, 'index'])->defaults('kind', 'training')->name('trainings.index');
 Route::get('/agenda', [NoticeController::class, 'index'])->defaults('kind', 'event')->name('events.index');
+Route::get('/nos-valeurs', [PageController::class, 'values'])->name('values');
 Route::get('/plan-d-acces', [PageController::class, 'access'])->name('access');
 Route::get('/credits-photos', [PageController::class, 'credits'])->name('credits');
 Route::get('/plan-du-site', [PageController::class, 'sitemap'])->name('sitemap');
@@ -121,6 +123,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('articles', ArticleController::class)->except('show');
         Route::resource('services', ServiceController::class)->only('index', 'create', 'store', 'destroy');
         Route::resource('poles', PoleController::class)->except('show');
+        Route::resource('core-values', CoreValueController::class)->except('show');
         Route::resource('practitioners', PractitionerController::class)->except('show');
         Route::resource('establishments', EstablishmentController::class)->except('show');
         Route::resource('users', UserController::class)->except('show');

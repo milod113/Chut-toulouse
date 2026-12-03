@@ -15,6 +15,8 @@
                 <div dir="auto">{!! $page->contentHtml() !!}</div>
             @endif
         </div>
+        <div class="side-stack">
+        @include('partials.section-nav', ['current' => '/a-propos'])
         <aside class="info-box" id="contact">
             <p class="info-box__title">{{ __('Nous contacter') }}</p>
             <p><x-icon name="map" :size="20" /> {{ \App\Models\Setting::text('address') }}</p>
@@ -22,6 +24,7 @@
             <p><x-icon name="document" :size="20" /> <a href="mailto:{{ config('hopital.email') }}">{{ config('hopital.email') }}</a></p>
             <a href="{{ route('contact') }}" class="btn btn--primary btn--block">{{ __('Écrire un message') }}</a>
         </aside>
+        </div>
     </div>
 </section>
 @endsection

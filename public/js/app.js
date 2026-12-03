@@ -45,3 +45,33 @@ document.querySelectorAll('.overlay-panel').forEach((panel) => {
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') { closePanels(); closeAllDropdowns(); }
 });
+
+// Contraste élevé : le choix est mémorisé sur cet appareil.
+const contrastButtons = document.querySelectorAll('[data-contrast]');
+
+const showContrast = (on) => {
+    document.documentElement.classList.toggle('contrast', on);
+    contrastButtons.forEach((button) => button.setAttribute('aria-pressed', String(on)));
+};
+
+showContrast(document.documentElement.classList.contains('contrast'));
+
+contrastButtons.forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+        const on = !document.documentElement.classList.contains('contrast');
+        showContrast(on);
+
+        try {
+            localStorage.setItem('contraste', on ? 'eleve' : 'normal');
+        } catch (error) {
+            // Stockage refusé par le navigateur : le choix vaut pour cette page.
+        }
+    });
+});
+
+// Bouton « Imprimer cette page ».
+document.querySelectorAll('[data-print]').forEach((button) => {
+    button.hidden = false;
+    button.addEventListener('click', () => window.print());
+});

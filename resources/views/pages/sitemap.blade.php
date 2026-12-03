@@ -10,6 +10,7 @@
         <ul>
             <li><a href="{{ route('home') }}">{{ __('Accueil') }}</a></li>
             <li><a href="{{ route('about') }}">{{ __('Qui sommes-nous ?') }}</a></li>
+            <li><a href="{{ route('values') }}">{{ __('Nos valeurs') }}</a></li>
             <li><a href="{{ route('directions.index') }}">{{ __('Nos directions') }}</a></li>
             <li><a href="{{ route('tenders.index') }}">{{ __('Appels d’offres') }}</a></li>
             <li><a href="{{ route('competitions.index') }}">{{ __('Concours et recrutement') }}</a></li>

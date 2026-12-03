@@ -25,6 +25,7 @@
                 ['Accueil', 'admin.cards.index', ['admin.cards.*', 'admin.quick-links.*'], 'heart', null],
                 ['Menu', 'admin.menu-items.index', 'admin.menu-items.*', 'menu', null],
                 ['Plan d’accès', 'admin.map-points.index', 'admin.map-points.*', 'map', null],
+                ['Valeurs', 'admin.core-values.index', 'admin.core-values.*', 'heart', null],
                 ['Réglages', 'admin.settings.edit', 'admin.settings.*', 'document', null],
             ],
             'Accès' => [['Comptes', 'admin.users.index', 'admin.users.*', 'users', null]],

@@ -26,6 +26,24 @@ class PageSeeder extends Seeder
     {
         return [
             [
+                'slug' => Page::VALUES,
+                'section' => 'À propos du site',
+                'title' => 'Notre vision et nos valeurs',
+                'summary' => 'Un hôpital universitaire où chaque patient est accueilli avec respect, soigné avec compétence et informé clairement.',
+                'phones' => '',
+                'content' => <<<'MARKDOWN'
+## Nos engagements envers les patients
+
+- Vous accueillir avec respect et vous orienter.
+- Vous expliquer votre état et vos soins avec des mots simples.
+- Protéger votre intimité et le secret médical.
+- Vous prendre en charge selon la gravité de votre état.
+- Écouter vos remarques et vos réclamations, et y répondre.
+
+Un avis sur ces engagements ? [Écrivez-nous](/contact).
+MARKDOWN,
+            ],
+            [
                 'slug' => Page::ABOUT,
                 'section' => 'À propos du site',
                 'title' => 'Qui sommes-nous ?',

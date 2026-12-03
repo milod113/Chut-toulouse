@@ -19,6 +19,11 @@ class Page extends Model
     /** La page « Qui sommes-nous ? » a sa propre adresse et sa propre mise en page. */
     public const ABOUT = 'a-propos';
 
+    public const VALUES = 'nos-valeurs';
+
+    /** Les pages qui ont leur propre adresse. */
+    public const OWN_ADDRESS = [self::ABOUT, self::VALUES];
+
     protected static function booted(): void
     {
         // Une page supprimée disparaît aussi du menu et des raccourcis.
@@ -31,7 +36,7 @@ class Page extends Model
 
     public function publicPath(): string
     {
-        return $this->slug === self::ABOUT ? '/a-propos' : "/pages/{$this->slug}";
+        return in_array($this->slug, self::OWN_ADDRESS, true) ? "/{$this->slug}" : "/pages/{$this->slug}";
     }
 
     public function getRouteKeyName(): string

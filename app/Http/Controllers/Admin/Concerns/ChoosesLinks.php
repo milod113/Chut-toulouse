@@ -29,13 +29,14 @@ trait ChoosesLinks
             '/formations' => 'Formations et stages',
             '/agenda' => 'Agenda',
             '/a-propos' => 'Qui sommes-nous ?',
+            '/nos-valeurs' => 'Nos valeurs',
             '/plan-d-acces' => 'Plan d’accès',
             '/contact' => 'Contact',
             '/plan-du-site' => 'Plan du site',
             '/admin' => 'Espace professionnels (connexion)',
         ];
 
-        foreach (Page::where('slug', '!=', Page::ABOUT)->orderBy('title')->get(['title', 'slug']) as $page) {
+        foreach (Page::whereNotIn('slug', Page::OWN_ADDRESS)->orderBy('title')->get(['title', 'slug']) as $page) {
             $destinations[$page->publicPath()] = "Page : {$page->title}";
         }
 

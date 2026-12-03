@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Readex+Pro:wght@400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=21">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=22">
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=12">
     <script src="{{ asset('js/admin.js') }}?v=3" defer></script>
 </head>
