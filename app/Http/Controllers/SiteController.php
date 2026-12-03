@@ -52,6 +52,7 @@ class SiteController extends Controller
             'acts.unit',
             'works.unit',
             'publications',
+            'photos',
         ]);
 
         return view('pages.services.show', compact('service'));
@@ -82,7 +83,7 @@ class SiteController extends Controller
 
     public function establishment(Establishment $establishment)
     {
-        $establishment->load('services');
+        $establishment->load('services', 'photos');
 
         return view('pages.establishments.show', compact('establishment'));
     }

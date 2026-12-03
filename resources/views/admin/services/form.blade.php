@@ -19,6 +19,9 @@
     @can('admin')
         <x-admin.field name="establishment_id" label="Établissement" :value="$service->establishment_id" type="select" :options="$establishments" />
     @endcan
+    @if ($service->exists)
+        <x-admin.banner :model="$service" />
+    @endif
     <x-admin.field name="description" label="Description" :value="$service->description" type="textarea" />
     <x-admin.field name="missions" label="Missions" :value="$service->missions" type="textarea" />
     @if ($service->exists)

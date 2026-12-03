@@ -10,6 +10,9 @@ use Illuminate\Http\UploadedFile;
  */
 trait ResizesImages
 {
+    /** Une photo envoyée : format, poids et taille acceptés. */
+    private const IMAGE_RULES = ['image', 'mimes:jpg,jpeg,png,webp', 'max:8192', 'dimensions:max_width=8000,max_height=8000'];
+
     private function resizeImage(UploadedFile $file, int $maximum = 1600): UploadedFile
     {
         ini_set('memory_limit', '512M');

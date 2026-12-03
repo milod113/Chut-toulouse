@@ -29,6 +29,7 @@ trait ChoosesLinks
             '/formations' => 'Formations et stages',
             '/agenda' => 'Agenda',
             '/a-propos' => 'Qui sommes-nous ?',
+            '/plan-d-acces' => 'Plan d’accès',
             '/contact' => 'Contact',
             '/plan-du-site' => 'Plan du site',
             '/admin' => 'Espace professionnels (connexion)',

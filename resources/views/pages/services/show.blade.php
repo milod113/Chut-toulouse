@@ -17,12 +17,13 @@
         'equipe' => $unassigned->isNotEmpty() ? __('Équipe du service') : null,
         'travaux' => $service->works->isNotEmpty() ? __('Travaux') : null,
         'publications' => $service->publications->isNotEmpty() ? __('Publications') : null,
+        'galerie' => $service->photos->isNotEmpty() ? __('Galerie photos') : null,
     ]);
 @endphp
 
 @section('content')
 <div class="service">
-    <header class="service-hero">
+    <header @class(['service-hero', 'service-hero--photo' => $service->banner]) @if ($service->banner) style="--banner: url('{{ $service->bannerUrl() }}')" @endif>
         <div class="container">
             <nav class="breadcrumb" aria-label="{{ __("Fil d'Ariane") }}">
                 <a href="{{ route('home') }}">{{ __('Accueil') }}</a>
@@ -230,6 +231,13 @@
                     </li>
                 @endforeach
             </ul>
+        </section>
+    @endif
+
+    @if ($service->photos->isNotEmpty())
+        <section class="container service-block" id="galerie">
+            <h2 class="service-heading">{{ __('Galerie photos') }}</h2>
+            @include('partials.gallery', ['photos' => $service->photos])
         </section>
     @endif
 

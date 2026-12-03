@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\HomeCard;
+use App\Models\MapPoint;
 use App\Models\Page;
 use Illuminate\View\View;
 
@@ -18,6 +19,11 @@ class PageController extends Controller
     public function about(): View
     {
         return view('pages.about', ['page' => Page::firstWhere('slug', Page::ABOUT)]);
+    }
+
+    public function access(): View
+    {
+        return view('pages.access', ['points' => MapPoint::numbered()]);
     }
 
     public function credits(): View

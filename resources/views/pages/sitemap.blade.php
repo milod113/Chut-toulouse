@@ -18,6 +18,7 @@
             <li><a href="{{ route('services.index') }}">{{ __('Services médicaux') }}</a></li>
             <li><a href="{{ route('practitioners') }}">{{ __('Professionnels de santé') }}</a></li>
             <li><a href="{{ route('establishments.index') }}">{{ __('Établissements') }}</a></li>
+            <li><a href="{{ route('access') }}">{{ __('Plan d’accès') }}</a></li>
             <li><a href="{{ route('articles.index') }}">{{ __('Actualités') }}</a></li>
             <li><a href="{{ route('contact') }}">{{ __('Nous contacter') }}</a></li>
             <li><a href="{{ route('search') }}">{{ __('Recherche') }}</a></li>

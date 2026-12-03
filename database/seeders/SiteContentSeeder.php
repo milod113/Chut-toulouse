@@ -129,6 +129,7 @@ class SiteContentSeeder extends Seeder
                     'Un service médical' => '/services',
                     'Un professionnel de santé' => '/professionnels',
                     'Un établissement' => '/etablissements',
+                    'Plan d’accès' => '/plan-d-acces',
                 ],
                 'Urgences' => [
                     'Que faire en cas d’urgence' => '/pages/urgences',

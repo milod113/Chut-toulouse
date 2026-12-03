@@ -20,7 +20,7 @@ class QuickLinkSeeder extends Seeder
         $links = [
             ['Prendre rendez-vous', '/pages/prendre-rendez-vous', 'calendar'],
             ['Urgences', '/pages/urgences', 'phone'],
-            ['Plans et accès', '/etablissements', 'map'],
+            ['Plans et accès', '/plan-d-acces', 'map'],
             ['Payer ma facture', '/pages/payer-ma-facture', 'document'],
             ['Demander mon dossier médical', '/pages/demander-mon-dossier-medical', 'document'],
             ['Nous contacter', '/contact', 'phone'],

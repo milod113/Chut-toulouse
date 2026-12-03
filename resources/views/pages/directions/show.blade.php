@@ -185,23 +185,7 @@
     @if ($albums->isNotEmpty())
         <section class="container service-block" id="galerie">
             <h2 class="service-heading">{{ __('Galerie photos') }}</h2>
-            @foreach ($albums as $photos)
-                <h3 class="album__title" dir="auto">{{ $photos->first()->localized('album') }}@if ($photos->first()->taken_on) <small>{{ $photos->first()->taken_on->translatedFormat('d F Y') }}</small>@endif</h3>
-                <ul class="gallery">
-                    @foreach ($photos as $photo)
-                        <li>
-                            <figure>
-                                <a href="{{ asset('storage/'.$photo->image) }}" target="_blank" rel="noopener">
-                                    <img src="{{ asset('storage/'.$photo->image) }}" alt="{{ $photo->localized('caption') ?: $photo->localized('album') }}" loading="lazy">
-                                </a>
-                                @if ($photo->localized('caption'))
-                                    <figcaption dir="auto">{{ $photo->localized('caption') }}</figcaption>
-                                @endif
-                            </figure>
-                        </li>
-                    @endforeach
-                </ul>
-            @endforeach
+            @include('partials.gallery', ['photos' => $direction->photos])
         </section>
     @endif
 

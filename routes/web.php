@@ -18,6 +18,7 @@ use App\Http\Controllers\Admin\DirectionSections\UnitController as DirectionUnit
 use App\Http\Controllers\Admin\EstablishmentController;
 use App\Http\Controllers\Admin\HomeCardController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\MapPointController;
 use App\Http\Controllers\Admin\MenuItemController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PasswordController;
@@ -25,6 +26,7 @@ use App\Http\Controllers\Admin\PractitionerController;
 use App\Http\Controllers\Admin\QuickLinkController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\ServiceSections\ActController;
+use App\Http\Controllers\Admin\ServiceSections\PhotoController as ServicePhotoController;
 use App\Http\Controllers\Admin\ServiceSections\PublicationController;
 use App\Http\Controllers\Admin\ServiceSections\StaffController;
 use App\Http\Controllers\Admin\ServiceSections\UnitController;
@@ -61,6 +63,7 @@ Route::get('/appels-d-offres', [NoticeController::class, 'index'])->defaults('ki
 Route::get('/concours', [NoticeController::class, 'index'])->defaults('kind', 'competition')->name('competitions.index');
 Route::get('/formations', [NoticeController::class, 'index'])->defaults('kind', 'training')->name('trainings.index');
 Route::get('/agenda', [NoticeController::class, 'index'])->defaults('kind', 'event')->name('events.index');
+Route::get('/plan-d-acces', [PageController::class, 'access'])->name('access');
 Route::get('/credits-photos', [PageController::class, 'credits'])->name('credits');
 Route::get('/plan-du-site', [PageController::class, 'sitemap'])->name('sitemap');
 Route::get('/pages/{page}', [PageController::class, 'show'])->name('pages.show');
@@ -98,7 +101,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware('can:manage-service,service')->group(function () {
             Route::resource('services', ServiceController::class)->only('edit', 'update');
 
-            foreach (['units' => UnitController::class, 'practitioners' => StaffController::class, 'acts' => ActController::class, 'works' => WorkController::class, 'publications' => PublicationController::class] as $section => $controller) {
+            foreach (['units' => UnitController::class, 'practitioners' => StaffController::class, 'acts' => ActController::class, 'works' => WorkController::class, 'publications' => PublicationController::class, 'photos' => ServicePhotoController::class] as $section => $controller) {
                 Route::resource("services.{$section}", $controller)->except('show')->parameters([$section => 'record']);
             }
         });
@@ -111,6 +114,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('cards', HomeCardController::class)->except('show');
         Route::resource('quick-links', QuickLinkController::class)->except('show');
         Route::resource('menu-items', MenuItemController::class)->except('show');
+        Route::put('/map-points/plan', [MapPointController::class, 'updatePlan'])->name('map-points.plan');
+        Route::resource('map-points', MapPointController::class)->except('show');
         Route::resource('pages', AdminPageController::class)->except('show');
         Route::resource('articles', ArticleController::class)->except('show');
         Route::resource('services', ServiceController::class)->only('index', 'create', 'store', 'destroy');

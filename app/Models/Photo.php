@@ -24,6 +24,16 @@ class Photo extends Model
         });
     }
 
+    public function service(): BelongsTo
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    public function establishment(): BelongsTo
+    {
+        return $this->belongsTo(Establishment::class);
+    }
+
     public function direction(): BelongsTo
     {
         return $this->belongsTo(Direction::class);
