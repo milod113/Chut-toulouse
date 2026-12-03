@@ -10,6 +10,7 @@ use App\Models\Photo;
 use App\Models\Practitioner;
 use App\Models\Service;
 use App\Models\User;
+use Database\Seeders\DemoCardiologySeeder;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
@@ -47,6 +48,32 @@ class DemoSeederTest extends TestCase
         $this->get('/services/cardiologie')->assertOk()->assertSee('[Exemple] Chef de service');
         $this->get('/directions/direction-generale')->assertOk()->assertSee('[Exemple] Directeur');
         $this->get('/appels-d-offres')->assertOk()->assertSee('[Exemple] Fourniture de consommables');
+    }
+
+    public function test_the_full_cardiology_demo_is_removed_and_restores_what_it_changed(): void
+    {
+        $service = Service::where('slug', 'cardiologie')->firstOrFail();
+        $before = $service->only(['description', 'chief_id', 'location', 'beds', 'banner']);
+        $unitsBefore = $service->units()->pluck('description', 'id')->all();
+        $actsBefore = $service->acts()->count();
+
+        $this->seed(DemoSeeder::class);
+        $this->seed(DemoCardiologySeeder::class);
+        $this->seed(DemoCardiologySeeder::class);
+
+        $this->assertSame(17, $service->practitioners()->count());
+        $this->assertSame(0, $service->practitioners()->where('first_name', 'like', DemoSeeder::MARKER.'%')->count());
+        $this->assertSame(3, $service->photos()->count());
+        $this->get('/services/cardiologie')->assertOk()->assertSee('Karim Bensalem')->assertSee('Épreuve d’effort')->assertSee('Galerie photos');
+
+        $this->artisan('app:remove-demo')->assertSuccessful();
+
+        $service->refresh();
+        $this->assertSame(0, $service->practitioners()->count());
+        $this->assertSame($before, $service->only(array_keys($before)));
+        $this->assertSame($unitsBefore, $service->units()->pluck('description', 'id')->all());
+        $this->assertSame($actsBefore, $service->acts()->count());
+        $this->assertSame([], Storage::disk('public')->allFiles());
     }
 
     public function test_removing_examples_keeps_real_records(): void
