@@ -153,6 +153,7 @@ class SiteContentSeeder extends Seeder
                 'Préparer ma venue' => [
                     'Prendre rendez-vous' => '/pages/prendre-rendez-vous',
                     'Préparer mon hospitalisation' => '/pages/preparer-mon-hospitalisation',
+                    'Guides pour les patients' => '/guides-patients',
                     'Tarifs et frais de séjour' => '/pages/tarifs-et-frais-de-sejour',
                 ],
                 'Pendant mon séjour' => [

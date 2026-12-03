@@ -42,6 +42,7 @@ class DemoSeeder extends Seeder
         $this->seedAnnouncements();
         $this->seedMessages();
         $this->seedChangeRequests();
+        $this->call(DemoGuideSeeder::class);
     }
 
     private function seedService(Service $service): void

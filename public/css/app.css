@@ -631,3 +631,32 @@ html.contrast .service-hero--photo { background: var(--primary); }
     .values__vision { background: none; color: #000; border: 2px solid #000; padding: 16px; font-size: 18px; }
     .value { break-inside: avoid; padding: 14px 0; }
 }
+
+/* Guides pour les patients ----------------------------------------------- */
+.guides-page { padding-top: 40px; padding-bottom: 80px; }
+.guides-filter { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 14px; align-items: end; padding: 20px; background: var(--tint); border-end-end-radius: 32px; }
+.guides-filter label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.guides-filter input, .guides-filter select { width: 100%; min-width: 0; font: inherit; padding: 11px 12px; color: var(--text); background: #fff; border: 1px solid var(--border); border-radius: 6px; }
+.guides-page__status { color: var(--muted); }
+.guides-page__status a { margin-inline-start: 12px; color: var(--primary); font-weight: 500; }
+.guides-page__group { margin-top: 44px; }
+.guides-page__group > h2 { margin: 0; padding-bottom: 10px; font-size: 25px; font-weight: 500; color: var(--primary); border-bottom: 2px solid var(--primary); }
+.guides-page__group > h2 a { text-decoration: none; }
+.guides-page__group > h2 a:hover { text-decoration: underline; }
+.guides-page__empty { margin-top: 40px; padding: 20px 24px; background: var(--tint); border-inline-start: 4px solid var(--primary); }
+.guides-page__note { margin-top: 40px; font-size: 14px; color: var(--muted); }
+.guides { list-style: none; margin: 0; padding: 0; }
+.guide { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 32px; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border); }
+.guide p { margin: 0; color: var(--muted); font-size: 15px; }
+.guide .guide__type { font-size: 13px; font-weight: 600; color: var(--secondary); }
+.guide h3 { margin: 2px 0 4px; font-size: 19px; font-weight: 500; color: var(--primary); }
+.guide__files { display: flex; flex-wrap: wrap; gap: 10px; }
+.guide__file { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; color: var(--primary); text-decoration: none; border: 1px solid var(--primary); border-end-end-radius: 16px; }
+.guide__file:hover { background: var(--primary); color: #fff; }
+.guide__file small { display: block; font-size: 12px; opacity: .8; }
+
+@media (max-width: 900px) {
+    .guides-filter { grid-template-columns: minmax(0, 1fr); }
+    .guide { grid-template-columns: minmax(0, 1fr); }
+}
+

@@ -32,6 +32,7 @@ class ChangeRequest extends Model
         'acts' => 'Actes',
         'works' => 'Travaux',
         'publications' => 'Publications',
+        'guides' => 'Guides patients',
     ];
 
     /** Champs rattachant une fiche à une autre : nom du champ => relation du propriétaire. */

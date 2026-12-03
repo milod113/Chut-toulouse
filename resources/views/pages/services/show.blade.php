@@ -18,6 +18,7 @@
         'travaux' => $service->works->isNotEmpty() ? __('Travaux') : null,
         'publications' => $service->publications->isNotEmpty() ? __('Publications') : null,
         'galerie' => $service->photos->isNotEmpty() ? __('Galerie photos') : null,
+        'guides' => $service->guides->isNotEmpty() ? __('Guides pour les patients') : null,
     ]);
 @endphp
 
@@ -238,6 +239,13 @@
         <section class="container service-block" id="galerie">
             <h2 class="service-heading">{{ __('Galerie photos') }}</h2>
             @include('partials.gallery', ['photos' => $service->photos])
+        </section>
+    @endif
+
+    @if ($service->guides->isNotEmpty())
+        <section class="container service-block" id="guides">
+            <h2 class="service-heading">{{ __('Guides pour les patients') }}</h2>
+            @include('partials.guide-list', ['guides' => $service->guides])
         </section>
     @endif
 

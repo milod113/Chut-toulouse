@@ -98,6 +98,7 @@ class ServiceController extends Controller
     {
         // Supprimées une à une pour effacer aussi leurs fichiers.
         $service->publications->each->delete();
+        $service->guides->each->delete();
         ChangeRequest::where('service_id', $service->id)->get()->each->delete();
         $service->deleteWithFiles();
 

@@ -51,6 +51,7 @@ class SiteController extends Controller
             'works.unit',
             'publications',
             'photos',
+            'guides' => fn ($query) => $query->downloadable(),
         ]);
 
         return view('pages.services.show', compact('service'));

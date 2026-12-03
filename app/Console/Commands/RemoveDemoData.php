@@ -9,6 +9,7 @@ use App\Models\ContactMessage;
 use App\Models\DirectionMember;
 use App\Models\Document;
 use App\Models\Notice;
+use App\Models\PatientGuide;
 use App\Models\Photo;
 use App\Models\Practitioner;
 use App\Models\Publication;
@@ -41,6 +42,7 @@ class RemoveDemoData extends Command
             Document::where('title', 'like', $marked),
             Photo::where('caption', 'like', $marked),
             Notice::where('title', 'like', $marked),
+            PatientGuide::where('title', 'like', $marked),
             Announcement::where('message', 'like', $marked),
             User::where('email', 'like', '%'.DemoSeeder::EMAIL_SUFFIX),
         ];

@@ -269,5 +269,20 @@
     "Nos valeurs": "قيمنا",
     "Nos valeurs au quotidien": "قيمنا في الحياة اليومية",
     "Imprimer cette page": "طباعة هذه الصفحة",
-    "Contraste élevé": "تباين عالٍ"
+    "Contraste élevé": "تباين عالٍ",
+    "Guides pour les patients": "أدلة المرضى",
+    "Préparer un examen, suivre les consignes après une intervention, remplir un formulaire.": "التحضير لفحص، اتباع التعليمات بعد عملية، ملء استمارة.",
+    "Mot recherché": "كلمة البحث",
+    "Service": "المصلحة",
+    "Type": "النوع",
+    ":count guide(s)": "عدد الأدلة: :count",
+    "Voir tous les guides": "عرض كل الأدلة",
+    "Pour tous les patients": "لجميع المرضى",
+    "Aucun guide n’est publié pour le moment. Demandez au service qui vous suit.": "لا توجد أدلة منشورة حالياً. اسألوا المصلحة التي تتابعكم.",
+    "Aucun guide ne correspond à votre recherche.": "لا يوجد دليل مطابق لبحثكم.",
+    "Ces fiches ne remplacent pas les consignes de votre médecin.": "هذه البطاقات لا تعوض تعليمات طبيبكم.",
+    "Préparer un examen": "التحضير لفحص",
+    "Après une intervention": "بعد العملية",
+    "Hospitalisation": "الاستشفاء",
+    "Mieux vivre avec sa maladie": "التعايش مع المرض"
 }

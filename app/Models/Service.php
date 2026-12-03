@@ -86,6 +86,11 @@ class Service extends Model
         $this->delete();
     }
 
+    public function guides(): HasMany
+    {
+        return $this->hasMany(PatientGuide::class)->orderBy('title');
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

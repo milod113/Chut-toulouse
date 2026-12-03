@@ -31,6 +31,7 @@ trait ChoosesLinks
             '/a-propos' => 'Qui sommes-nous ?',
             '/nos-valeurs' => 'Nos valeurs',
             '/plan-d-acces' => 'Plan d’accès',
+            '/guides-patients' => 'Guides pour les patients',
             '/contact' => 'Contact',
             '/plan-du-site' => 'Plan du site',
             '/admin' => 'Espace professionnels (connexion)',

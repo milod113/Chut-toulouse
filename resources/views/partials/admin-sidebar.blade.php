@@ -13,6 +13,7 @@
                 ['Annonces', 'admin.announcements.index', 'admin.announcements.*', 'heart', null],
                 ['Actualités', 'admin.articles.index', 'admin.articles.*', 'calendar', null],
                 ['Pages', 'admin.pages.index', 'admin.pages.*', 'document', null],
+                ['Guides patients', 'admin.guides.index', 'admin.guides.*', 'heart', null],
             ],
             'Hôpital' => [
                 ['Directions', 'admin.directions.index', 'admin.directions.*', 'map', null],
