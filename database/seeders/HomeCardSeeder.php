@@ -12,7 +12,10 @@ class HomeCardSeeder extends Seeder
      */
     public function run(): void
     {
-        HomeCard::truncate();
+        // Les éléments modifiés dans l’administration ne sont jamais remplacés.
+        if (HomeCard::exists()) {
+            return;
+        }
 
         $cards = [
             ['Rechercher un personnel de santé', '/professionnels', 'images/card-personnel.jpg', 'primary'],

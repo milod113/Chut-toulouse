@@ -26,6 +26,19 @@ class PageSeeder extends Seeder
     {
         return [
             [
+                'slug' => Page::ABOUT,
+                'section' => 'À propos du site',
+                'title' => 'Qui sommes-nous ?',
+                'summary' => 'CHU Dr Tidjani Damerdji de Tlemcen',
+                'phones' => '',
+                'is_validated' => true,
+                'content' => <<<'MARKDOWN'
+Fondé en 1986, le Centre hospitalo-universitaire Dr Tidjani Damerdji de Tlemcen est établi sur un site de 13 hectares, dans un quartier résidentiel de la ville.
+
+Il réunit 44 services spécialisés et laboratoires, dispose de 646 lits et couvre une population d’environ 1,5 million d’habitants.
+MARKDOWN,
+            ],
+            [
                 'slug' => 'urgences',
                 'section' => 'Patients et visiteurs',
                 'title' => 'Urgences',
@@ -400,7 +413,7 @@ MARKDOWN,
                 'content' => <<<'MARKDOWN'
 ## Offres en cours
 
-Aucune offre n’est publiée sur ce site pour le moment.
+Les avis sont publiés sur la page [Concours et recrutement](/concours).
 
 ## Comment postuler
 

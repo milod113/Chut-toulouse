@@ -2,9 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Models\MenuItem;
 use App\Models\Page;
 use App\Models\Service;
 use App\Models\User;
+use Database\Seeders\SiteContentSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
@@ -62,6 +64,8 @@ class ArabicTest extends TestCase
 
     public function test_translates_every_interface_text_into_arabic(): void
     {
+        $this->seed(SiteContentSeeder::class);
+
         $arabic = json_decode(File::get(lang_path('ar.json')), true, flags: JSON_THROW_ON_ERROR);
 
         $texts = collect(File::allFiles(resource_path('views')))
@@ -70,11 +74,8 @@ class ArabicTest extends TestCase
 
                 return array_map('stripslashes', $matches[1]);
             })
-            ->merge(collect(config('hopital.menu'))->keys())
-            ->merge(collect(config('hopital.menu'))->flatMap(fn (array $columns): array => array_keys($columns)))
-            ->merge(collect(config('hopital.menu'))->flatMap(fn (array $columns): array => collect($columns)->flatMap(fn (array $links): array => array_keys($links))->all()))
-            ->merge(array_keys(config('hopital.top_links')))
-            ->merge(array_values(config('hopital.figures')))
+            ->merge(MenuItem::pluck('label'))
+            ->merge(array_column(config('hopital.figures'), 'label'))
             ->merge(Page::SECTIONS)
             ->unique();
 

@@ -4,9 +4,9 @@
 |--------------------------------------------------------------------------
 | Identité de l'établissement
 |--------------------------------------------------------------------------
-| Modifiez ces valeurs (ou les variables .env correspondantes) pour
-| rebaptiser le site. Le logo se trouve dans public/images/logo-chu.png
-| (version recadrée de « public/Logo CHU.jpg »).
+| Valeurs de départ. Elles se modifient dans l'administration (Réglages), qui
+| est prioritaire. Le logo livré est public/images/logo-chu.png (version
+| recadrée de « public/Logo CHU.jpg »). Le menu se gère dans Menu.
 */
 
 return [
@@ -28,70 +28,14 @@ return [
 
     // Chiffres clés (source : page LinkedIn de l'établissement)
     'figures' => [
-        '1986' => 'année de fondation',
-        '646' => 'lits',
-        '44' => 'services et laboratoires',
-        '1,5 M' => 'd’habitants couverts',
-        '13 ha' => 'de superficie',
+        ['value' => '1986', 'label' => 'année de fondation'],
+        ['value' => '646', 'label' => 'lits'],
+        ['value' => '44', 'label' => 'services et laboratoires'],
+        ['value' => '1,5 M', 'label' => 'd’habitants couverts'],
+        ['value' => '13 ha', 'label' => 'de superficie'],
     ],
 
     'social' => [
         'LinkedIn' => 'https://dz.linkedin.com/company/university-hospital-center-tlemcen',
-    ],
-
-    // Menu principal (mega-menu). Chaque rubrique contient des colonnes de liens.
-    'menu' => [
-        'Patients & visiteurs' => [
-            'Préparer ma venue' => [
-                'Prendre rendez-vous' => '/pages/prendre-rendez-vous',
-                'Préparer mon hospitalisation' => '/pages/preparer-mon-hospitalisation',
-                'Tarifs et frais de séjour' => '/pages/tarifs-et-frais-de-sejour',
-            ],
-            'Pendant mon séjour' => [
-                'Droits du patient' => '/pages/droits-du-patient',
-                'Visites et horaires' => '/pages/visites-et-horaires',
-                'Associations de patients' => '/pages/associations-de-patients',
-            ],
-        ],
-        'Offre de soins' => [
-            'Trouver' => [
-                'Un service médical' => '/services',
-                'Un professionnel de santé' => '/professionnels',
-                'Un établissement' => '/etablissements',
-            ],
-            'Urgences' => [
-                'Que faire en cas d’urgence' => '/pages/urgences',
-            ],
-        ],
-        'Recherche & innovation' => [
-            'Recherche' => [
-                'Essais cliniques' => '/pages/essais-cliniques',
-                'Équipes de recherche' => '/pages/equipes-de-recherche',
-            ],
-            'Innovation' => [
-                'Projets innovants' => '/pages/projets-innovants',
-            ],
-        ],
-        'Formation' => [
-            'Se former' => [
-                'Écoles et instituts' => '/pages/ecoles-et-instituts',
-                'Formation continue' => '/pages/formation-continue',
-            ],
-        ],
-        "L'hôpital" => [
-            'Découvrir' => [
-                'Qui sommes-nous ?' => '/a-propos',
-                'Nos directions' => '/directions',
-                'Actualités' => '/actualites',
-                'Recrutement' => '/pages/recrutement',
-            ],
-        ],
-    ],
-
-    // Liens de la barre supérieure
-    'top_links' => [
-        'Espace professionnels' => '/admin',
-        'Recrutement' => '/pages/recrutement',
-        'Nous contacter' => '/contact',
     ],
 ];

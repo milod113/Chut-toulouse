@@ -46,6 +46,34 @@ class Direction extends Model
         return $this->hasMany(Photo::class)->orderByDesc('taken_on')->orderByDesc('id');
     }
 
+    public function tenders(): HasMany
+    {
+        return $this->notices('tender');
+    }
+
+    public function competitions(): HasMany
+    {
+        return $this->notices('competition');
+    }
+
+    public function trainings(): HasMany
+    {
+        return $this->notices('training');
+    }
+
+    public function events(): HasMany
+    {
+        return $this->notices('event');
+    }
+
+    /**
+     * Les avis d’une seule nature ; la nature est aussi renseignée à la création.
+     */
+    private function notices(string $kind): HasMany
+    {
+        return $this->hasMany(Notice::class)->withAttributes(['kind' => $kind])->latest('id');
+    }
+
     public function director(): BelongsTo
     {
         return $this->belongsTo(DirectionMember::class, 'director_id');

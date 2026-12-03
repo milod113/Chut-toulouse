@@ -70,6 +70,11 @@ Aucun e-mail n’est envoyé et rien n’est effacé automatiquement.
 Un compte peut être rattaché à une direction ; ses saisies attendent la validation de l’administrateur.
 Départ : `php artisan db:seed --class=DirectionSeeder` (trame à valider avec l’organigramme réel).
 
+## Appels d’offres, concours, formations et agenda
+
+Saisis dans les onglets d’une direction, publiés sur `/appels-d-offres`, `/concours`, `/formations` et `/agenda`.
+L’état (ouvert ou clos) suit la date limite, à l’heure d’Algérie, sauf si une décision est saisie.
+
 ## Pages
 
 | URL | Contenu |
@@ -89,18 +94,27 @@ Départ : `php artisan db:seed --class=DirectionSeeder` (trame à valider avec l
 
 | Quoi | Où |
 |---|---|
+| Nom, logo, coordonnées, réseaux sociaux, titre de l'accueil, chiffres clés | Administration → Réglages |
+| Cartes de l'accueil et liens « En 1 clic » | Administration → Accueil |
+| Menu principal, barre du haut, pied de page | Administration → Menu |
+| Texte de « Qui sommes-nous ? » et autres pages | Administration → Pages |
+| Services, directions, médecins, établissements, actualités | Administration |
 | Couleurs, police, arrondis | `public/css/app.css` (variables en haut du fichier) |
-| Nom, titre d'accueil, téléphone, adresse, menus, réseaux sociaux | `config/hopital.php` |
-| Logo | `public/images/logo-chu.png` (ou changez `logo` dans `config/hopital.php`) |
-| Cartes de l'accueil | `database/seeders/HomeCardSeeder.php` (table `home_cards`) |
-| Liens « En 1 clic » | `database/seeders/QuickLinkSeeder.php` (table `quick_links`) |
-| Services, établissements, médecins, actualités | `database/seeders/*Seeder.php` |
-| Images | `public/images/` (remplacez les SVG par vos photos .jpg et mettez à jour les seeders) |
-| Gabarit général | `resources/views/layouts/app.blade.php` |
-| En-tête / pied / barre mobile | `resources/views/partials/` |
-| Composants (carte, icône, recherche…) | `resources/views/components/` |
+| Gabarits | `resources/views/` |
 
-Après avoir modifié un seeder : `php artisan migrate:fresh --seed`.
+`config/hopital.php` ne contient que les valeurs de départ : l'administration est prioritaire.
+
+Mise à jour d'une base existante :
+
+```
+php artisan migrate
+php artisan db:seed --class=PageSeeder
+php artisan db:seed --class=ArabicContentSeeder
+php artisan db:seed --class=SiteContentSeeder
+```
+
+N'utilisez pas `migrate:fresh` sur une base qui contient vos saisies : il efface tout.
+Les données d'exemple s'installent avec `php artisan db:seed --class=DemoSeeder` et s'effacent avec `php artisan app:remove-demo`.
 
 Couleurs de la maquette :
 

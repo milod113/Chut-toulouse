@@ -6,11 +6,11 @@ use App\Models\Announcement;
 use App\Models\ChangeRequest;
 use App\Models\ContactMessage;
 use App\Models\Direction;
+use App\Models\MenuItem;
 use App\Models\QuickLink;
 use App\Models\Service;
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -44,15 +44,13 @@ class AppServiceProvider extends ServiceProvider
             $view->with('newMessages', Gate::allows('admin') ? ContactMessage::where('status', 'Nouveau')->count() : 0);
         });
 
-        // Les liens "En 1 clic" sont disponibles dans toutes les vues (barre mobile, accueil, footer)
-        View::composer('*', function ($view) {
-            static $links = null;
-            if ($links === null) {
-                $links = Schema::hasTable('quick_links')
-                    ? QuickLink::orderBy('sort_order')->get()
-                    : collect();
-            }
-            $view->with('quickLinks', $links);
+        View::composer(['pages.home', 'partials.header'], function ($view) {
+            $view->with('quickLinks', QuickLink::orderBy('sort_order')->orderBy('id')->get());
+        });
+
+        View::composer(['partials.header', 'partials.footer'], function ($view) {
+            $view->with('mainMenu', MenuItem::roots(MenuItem::MAIN)->with('children.children')->get());
+            $view->with('topLinks', MenuItem::roots(MenuItem::TOP)->get());
         });
     }
 }

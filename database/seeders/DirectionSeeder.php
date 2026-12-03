@@ -23,7 +23,7 @@ class DirectionSeeder extends Seeder
         ];
 
         foreach ($directions as $order => [$name, $nameArabic, $missions, $missionsArabic]) {
-            Direction::firstOrCreate(['slug' => Str::slug($name)], [
+            $direction = Direction::firstOrCreate(['slug' => Str::slug($name)], [
                 'name' => $name,
                 'name_ar' => $nameArabic,
                 'sort_order' => $order + 1,
@@ -32,6 +32,53 @@ class DirectionSeeder extends Seeder
                 'missions' => $missions,
                 'missions_ar' => $missionsArabic,
             ]);
+
+            $this->seedUnits($direction);
         }
+    }
+
+    private function seedUnits(Direction $direction): void
+    {
+        if ($direction->units()->exists()) {
+            return;
+        }
+
+        foreach ($this->units()[$direction->slug] ?? [] as $order => [$name, $nameArabic]) {
+            $direction->units()->create(['name' => $name, 'name_ar' => $nameArabic, 'sort_order' => $order + 1]);
+        }
+    }
+
+    /**
+     * @return array<string, list<array{string, string}>>
+     */
+    private function units(): array
+    {
+        return [
+            'direction-generale' => [
+                ['Secrétariat général', 'الأمانة العامة'],
+                ['Bureau d’ordre général', 'مكتب التنظيم العام'],
+                ['Cellule de communication', 'خلية الإعلام والاتصال'],
+            ],
+            'direction-des-ressources-humaines' => [
+                ['Sous-direction des personnels', 'المديرية الفرعية للمستخدمين'],
+                ['Bureau de la formation', 'مكتب التكوين'],
+                ['Bureau du contentieux', 'مكتب المنازعات'],
+            ],
+            'direction-des-finances-et-du-controle' => [
+                ['Bureau du budget', 'مكتب الميزانية'],
+                ['Bureau de la comptabilité', 'مكتب المحاسبة'],
+                ['Bureau du contrôle des coûts', 'مكتب مراقبة التكاليف'],
+            ],
+            'direction-des-moyens-materiels' => [
+                ['Bureau des approvisionnements', 'مكتب التموين'],
+                ['Bureau des marchés', 'مكتب الصفقات'],
+                ['Service de maintenance', 'مصلحة الصيانة'],
+            ],
+            'direction-des-activites-medicales-et-paramedicales' => [
+                ['Bureau des activités médicales', 'مكتب النشاطات الطبية'],
+                ['Bureau des activités paramédicales', 'مكتب النشاطات شبه الطبية'],
+                ['Bureau des admissions', 'مكتب الدخول'],
+            ],
+        ];
     }
 }

@@ -20,6 +20,10 @@ class DirectionController extends Controller
             'news' => fn ($query) => $query->limit(6),
             'documents',
             'photos',
+            'tenders.direction',
+            'competitions.direction',
+            'trainings.direction',
+            'events.direction',
         ]);
 
         return view('pages.directions.show', ['direction' => $direction]);

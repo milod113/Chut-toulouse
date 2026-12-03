@@ -16,6 +16,24 @@ class Page extends Model
 
     protected $casts = ['is_validated' => 'boolean', 'is_locked' => 'boolean'];
 
+    /** La page « Qui sommes-nous ? » a sa propre adresse et sa propre mise en page. */
+    public const ABOUT = 'a-propos';
+
+    protected static function booted(): void
+    {
+        // Une page supprimée disparaît aussi du menu et des raccourcis.
+        static::deleted(function (Page $page): void {
+            MenuItem::where('url', $page->publicPath())->delete();
+            QuickLink::where('url', $page->publicPath())->delete();
+            HomeCard::where('url', $page->publicPath())->update(['is_active' => false]);
+        });
+    }
+
+    public function publicPath(): string
+    {
+        return $this->slug === self::ABOUT ? '/a-propos' : "/pages/{$this->slug}";
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

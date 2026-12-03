@@ -13,4 +13,14 @@ trait HasArabicText
 
         return app()->isLocale('ar') && filled($arabic) ? $arabic : $this->getAttribute($field);
     }
+
+    /**
+     * Comme localized(), mais traduit un texte livré avec le site qui n’a pas encore de saisie arabe.
+     */
+    public function translated(string $field): string
+    {
+        $text = (string) $this->localized($field);
+
+        return app()->isLocale('ar') && blank($this->getAttribute("{$field}_ar")) ? (string) __($text) : $text;
+    }
 }

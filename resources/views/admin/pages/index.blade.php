@@ -13,7 +13,7 @@
             @forelse ($pages as $page)
                 <tr>
                     <td>{{ $page->title }}</td>
-                    <td><a href="{{ route('pages.show', $page) }}">/pages/{{ $page->slug }}</a></td>
+                    <td><a href="{{ $page->publicPath() }}">{{ $page->publicPath() }}</a></td>
                     <td>{{ $page->is_validated ? 'Validée' : 'À valider' }}</td>
                     <td><x-admin.actions resource="pages" :model="$page" :deletable="! $page->is_locked" /></td>
                 </tr>

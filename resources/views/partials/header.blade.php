@@ -2,8 +2,8 @@
     <div class="container topbar__inner">
         <span class="topbar__phone"><x-icon name="phone" :size="16" /> {{ __('Standard') }} : <bdi dir="ltr">{{ config('hopital.phone') }}</bdi></span>
         <ul class="topbar__links">
-            @foreach (config('hopital.top_links') as $label => $url)
-                <li><a href="{{ $url }}">{{ __($label) }}</a></li>
+            @foreach ($topLinks as $link)
+                <li><a href="{{ $link->url }}">{{ $link->translated('label') }}</a></li>
             @endforeach
             <li>@include('partials.language', ['class' => 'topbar__lang'])</li>
         </ul>
@@ -17,20 +17,20 @@
 
         <nav class="main-nav" aria-label="{{ __('Menu principal') }}">
             <ul class="main-nav__list">
-                @foreach (config('hopital.menu') as $section => $columns)
+                @foreach ($mainMenu as $section)
                     <li class="main-nav__item" data-dropdown>
                         <button type="button" class="main-nav__trigger" aria-expanded="false">
-                            {{ __($section) }} <x-icon name="chevron" :size="16" />
+                            {{ $section->translated('label') }} <x-icon name="chevron" :size="16" />
                         </button>
                         <div class="mega">
                             <div class="container mega__inner">
-                                <p class="mega__title">{{ __($section) }}</p>
-                                @foreach ($columns as $heading => $links)
+                                <p class="mega__title">{{ $section->translated('label') }}</p>
+                                @foreach ($section->children as $column)
                                     <div class="mega__col">
-                                        <p class="mega__heading">{{ __($heading) }}</p>
+                                        <p class="mega__heading">{{ $column->translated('label') }}</p>
                                         <ul>
-                                            @foreach ($links as $label => $url)
-                                                <li><a href="{{ $url }}"><x-icon name="arrow-right" :size="16" /> {{ __($label) }}</a></li>
+                                            @foreach ($column->children as $link)
+                                                <li><a href="{{ $link->url }}"><x-icon name="arrow-right" :size="16" /> {{ $link->translated('label') }}</a></li>
                                             @endforeach
                                         </ul>
                                     </div>
@@ -66,22 +66,22 @@
         <button type="button" class="overlay-panel__close" data-close aria-label="{{ __('Fermer') }}"><x-icon name="close" /></button>
         @include('partials.logo')
         <nav class="mobile-menu" aria-label="{{ __('Menu mobile') }}">
-            @foreach (config('hopital.menu') as $section => $columns)
+            @foreach ($mainMenu as $section)
                 <details class="mobile-menu__section">
-                    <summary>{{ __($section) }} <x-icon name="chevron" :size="18" /></summary>
-                    @foreach ($columns as $heading => $links)
-                        <p class="mobile-menu__heading">{{ __($heading) }}</p>
+                    <summary>{{ $section->translated('label') }} <x-icon name="chevron" :size="18" /></summary>
+                    @foreach ($section->children as $column)
+                        <p class="mobile-menu__heading">{{ $column->translated('label') }}</p>
                         <ul>
-                            @foreach ($links as $label => $url)
-                                <li><a href="{{ $url }}">{{ __($label) }}</a></li>
+                            @foreach ($column->children as $link)
+                                <li><a href="{{ $link->url }}">{{ $link->translated('label') }}</a></li>
                             @endforeach
                         </ul>
                     @endforeach
                 </details>
             @endforeach
             <ul class="mobile-menu__extra">
-                @foreach (config('hopital.top_links') as $label => $url)
-                    <li><a href="{{ $url }}">{{ __($label) }}</a></li>
+                @foreach ($topLinks as $link)
+                    <li><a href="{{ $link->url }}">{{ $link->translated('label') }}</a></li>
                 @endforeach
             </ul>
         </nav>
@@ -95,7 +95,7 @@
         <p class="overlay-panel__title">{{ __('En 1 clic') }}</p>
         <ul class="quick-grid quick-grid--compact">
             @foreach ($quickLinks as $link)
-                <li><a href="{{ $link->url }}" class="quick-link"><x-icon :name="$link->icon" :size="28" /><span>{{ __($link->label) }}</span></a></li>
+                <li><a href="{{ $link->url }}" class="quick-link"><x-icon :name="$link->icon" :size="28" /><span>{{ $link->translated('label') }}</span></a></li>
             @endforeach
         </ul>
     </div>

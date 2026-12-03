@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\Concerns\RequestsApproval;
 use App\Http\Controllers\Controller;
 use App\Models\ChangeRequest;
 use App\Models\Direction;
+use App\Models\Notice;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
@@ -76,6 +77,7 @@ class DirectionController extends Controller
         $direction->members->each->delete();
         $direction->documents->each->delete();
         $direction->photos->each->delete();
+        Notice::where('direction_id', $direction->id)->get()->each->delete();
         $direction->delete();
 
         return redirect()->route('admin.directions.index')->with('status', 'Direction : suppression effectuée.');

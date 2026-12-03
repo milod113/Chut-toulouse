@@ -6,25 +6,34 @@ use App\Http\Controllers\Admin\ChangeRequestController;
 use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DirectionController as AdminDirectionController;
+use App\Http\Controllers\Admin\DirectionSections\CompetitionController;
 use App\Http\Controllers\Admin\DirectionSections\DocumentController;
+use App\Http\Controllers\Admin\DirectionSections\EventController;
 use App\Http\Controllers\Admin\DirectionSections\MemberController;
 use App\Http\Controllers\Admin\DirectionSections\NewsController;
 use App\Http\Controllers\Admin\DirectionSections\PhotoController;
+use App\Http\Controllers\Admin\DirectionSections\TenderController;
+use App\Http\Controllers\Admin\DirectionSections\TrainingController;
 use App\Http\Controllers\Admin\DirectionSections\UnitController as DirectionUnitController;
 use App\Http\Controllers\Admin\EstablishmentController;
+use App\Http\Controllers\Admin\HomeCardController;
 use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\MenuItemController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\PractitionerController;
+use App\Http\Controllers\Admin\QuickLinkController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\ServiceSections\ActController;
 use App\Http\Controllers\Admin\ServiceSections\PublicationController;
 use App\Http\Controllers\Admin\ServiceSections\StaffController;
 use App\Http\Controllers\Admin\ServiceSections\UnitController;
 use App\Http\Controllers\Admin\ServiceSections\WorkController;
+use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DirectionController;
+use App\Http\Controllers\NoticeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
@@ -38,7 +47,7 @@ Route::get('/etablissements/{establishment}', [SiteController::class, 'establish
 Route::get('/actualites', [SiteController::class, 'articles'])->name('articles.index');
 Route::get('/actualites/{article}', [SiteController::class, 'article'])->name('articles.show');
 Route::get('/recherche', [SiteController::class, 'search'])->name('search');
-Route::view('/a-propos', 'pages.about')->name('about');
+Route::get('/a-propos', [PageController::class, 'about'])->name('about');
 Route::get('/langue/{locale}', function (string $locale) {
     session(['locale' => $locale]);
 
@@ -48,7 +57,11 @@ Route::get('/contact', [ContactController::class, 'create'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
 Route::get('/directions', [DirectionController::class, 'index'])->name('directions.index');
 Route::get('/directions/{direction}', [DirectionController::class, 'show'])->name('directions.show');
-Route::view('/credits-photos', 'pages.credits')->name('credits');
+Route::get('/appels-d-offres', [NoticeController::class, 'index'])->defaults('kind', 'tender')->name('tenders.index');
+Route::get('/concours', [NoticeController::class, 'index'])->defaults('kind', 'competition')->name('competitions.index');
+Route::get('/formations', [NoticeController::class, 'index'])->defaults('kind', 'training')->name('trainings.index');
+Route::get('/agenda', [NoticeController::class, 'index'])->defaults('kind', 'event')->name('events.index');
+Route::get('/credits-photos', [PageController::class, 'credits'])->name('credits');
 Route::get('/plan-du-site', [PageController::class, 'sitemap'])->name('sitemap');
 Route::get('/pages/{page}', [PageController::class, 'show'])->name('pages.show');
 Route::view('/en-construction', 'pages.placeholder')->name('placeholder');
@@ -76,7 +89,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::middleware('can:manage-direction,direction')->group(function () {
             Route::resource('directions', AdminDirectionController::class)->only('edit', 'update');
 
-            foreach (['units' => DirectionUnitController::class, 'members' => MemberController::class, 'news' => NewsController::class, 'documents' => DocumentController::class, 'photos' => PhotoController::class] as $section => $controller) {
+            foreach (['units' => DirectionUnitController::class, 'members' => MemberController::class, 'news' => NewsController::class, 'documents' => DocumentController::class, 'photos' => PhotoController::class, 'tenders' => TenderController::class, 'competitions' => CompetitionController::class, 'trainings' => TrainingController::class, 'events' => EventController::class] as $section => $controller) {
                 Route::resource("directions.{$section}", $controller)->except('show')->parameters([$section => 'record']);
             }
         });
@@ -93,6 +106,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     // Administrateurs seulement
     Route::middleware(['auth', 'can:admin'])->group(function () {
+        Route::get('/reglages', [SettingController::class, 'edit'])->name('settings.edit');
+        Route::put('/reglages', [SettingController::class, 'update'])->name('settings.update');
+        Route::resource('cards', HomeCardController::class)->except('show');
+        Route::resource('quick-links', QuickLinkController::class)->except('show');
+        Route::resource('menu-items', MenuItemController::class)->except('show');
         Route::resource('pages', AdminPageController::class)->except('show');
         Route::resource('articles', ArticleController::class)->except('show');
         Route::resource('services', ServiceController::class)->only('index', 'create', 'store', 'destroy');

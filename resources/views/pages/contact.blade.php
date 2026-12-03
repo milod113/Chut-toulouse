@@ -61,7 +61,7 @@
         <p class="info-box__title">{{ __('Autres moyens de nous joindre') }}</p>
         <p><x-icon name="phone" :size="20" /> <span>{{ __('Standard') }} : <bdi dir="ltr">{{ config('hopital.phone') }}</bdi></span></p>
         <p><x-icon name="mail" :size="20" /> <a href="mailto:{{ config('hopital.email') }}">{{ config('hopital.email') }}</a></p>
-        <p><x-icon name="map" :size="20" /> {{ __(config('hopital.address')) }}</p>
+        <p><x-icon name="map" :size="20" /> {{ \App\Models\Setting::text('address') }}</p>
     </aside>
 </div>
 @endsection

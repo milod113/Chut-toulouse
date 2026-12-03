@@ -12,7 +12,10 @@ class QuickLinkSeeder extends Seeder
      */
     public function run(): void
     {
-        QuickLink::truncate();
+        // Les éléments modifiés dans l’administration ne sont jamais remplacés.
+        if (QuickLink::exists()) {
+            return;
+        }
 
         $links = [
             ['Prendre rendez-vous', '/pages/prendre-rendez-vous', 'calendar'],

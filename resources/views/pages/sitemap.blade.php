@@ -11,6 +11,10 @@
             <li><a href="{{ route('home') }}">{{ __('Accueil') }}</a></li>
             <li><a href="{{ route('about') }}">{{ __('Qui sommes-nous ?') }}</a></li>
             <li><a href="{{ route('directions.index') }}">{{ __('Nos directions') }}</a></li>
+            <li><a href="{{ route('tenders.index') }}">{{ __('Appels d’offres') }}</a></li>
+            <li><a href="{{ route('competitions.index') }}">{{ __('Concours et recrutement') }}</a></li>
+            <li><a href="{{ route('trainings.index') }}">{{ __('Formations et stages') }}</a></li>
+            <li><a href="{{ route('events.index') }}">{{ __('Agenda') }}</a></li>
             <li><a href="{{ route('services.index') }}">{{ __('Services médicaux') }}</a></li>
             <li><a href="{{ route('practitioners') }}">{{ __('Professionnels de santé') }}</a></li>
             <li><a href="{{ route('establishments.index') }}">{{ __('Établissements') }}</a></li>

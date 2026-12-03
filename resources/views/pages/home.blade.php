@@ -4,8 +4,8 @@
 <section class="hero">
     <div class="container">
         <h1 class="hero__title">
-            <span>{{ __(config('hopital.hero_line_1')) }}</span>
-            <strong>{{ __(config('hopital.hero_line_2')) }}</strong>
+            <span>{{ \App\Models\Setting::text('hero_line_1') }}</span>
+            <strong>{{ \App\Models\Setting::text('hero_line_2') }}</strong>
         </h1>
 
         <div class="home-cards">
@@ -23,7 +23,7 @@
         </div>
         <ul class="quick-grid">
             @foreach ($quickLinks as $link)
-                <li><a href="{{ $link->url }}" class="quick-link"><x-icon :name="$link->icon" :size="32" /><span>{{ __($link->label) }}</span></a></li>
+                <li><a href="{{ $link->url }}" class="quick-link"><x-icon :name="$link->icon" :size="32" /><span>{{ $link->translated('label') }}</span></a></li>
             @endforeach
         </ul>
     </div>

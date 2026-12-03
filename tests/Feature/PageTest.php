@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\HomeCard;
+use App\Models\MenuItem;
 use App\Models\Page;
 use App\Models\QuickLink;
 use App\Models\User;
@@ -38,8 +39,7 @@ class PageTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $urls = collect(config('hopital.menu'))->flatten()
-            ->merge(config('hopital.top_links'))
+        $urls = MenuItem::whereNotNull('url')->pluck('url')
             ->merge(HomeCard::pluck('url'))
             ->merge(QuickLink::pluck('url'))
             ->map(fn (string $url): string => strtok($url, '#'))
@@ -57,16 +57,20 @@ class PageTest extends TestCase
         $response = $this->get('/plan-du-site')->assertOk();
 
         foreach (Page::all() as $page) {
-            $response->assertSee(route('pages.show', $page));
+            $response->assertSee($page->publicPath());
         }
     }
 
     public function test_credits_every_photo_used_on_the_home_cards(): void
     {
+        $this->seed(DatabaseSeeder::class);
+
         $response = $this->get('/credits-photos')->assertOk();
 
-        foreach (config('credits.photos') as $photo) {
-            $response->assertSee($photo['author'])->assertSee($photo['source']);
+        $this->assertSame(HomeCard::count(), HomeCard::whereNotNull('credit_author')->count());
+
+        foreach (HomeCard::all() as $card) {
+            $response->assertSee($card->credit_author)->assertSee($card->credit_source);
         }
     }
 

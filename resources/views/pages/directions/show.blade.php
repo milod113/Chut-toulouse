@@ -8,6 +8,8 @@
     $missions = collect(preg_split('/\R/u', (string) $direction->localized('missions')))->map(fn (string $line): string => trim($line))->filter();
     $albums = $direction->photos->groupBy('album');
     $phone = $direction->phone ?: config('hopital.phone');
+    $noticeGroups = collect(['tenders' => __('Appels d’offres'), 'competitions' => __('Concours et recrutement'), 'trainings' => __('Formations et stages'), 'events' => __('Agenda')])
+        ->filter(fn (string $label, string $relation): bool => $direction->{$relation}->isNotEmpty());
     $sections = array_filter([
         'presentation' => __('Présentation'),
         'organisation' => $direction->units->isNotEmpty() ? __('Organisation') : null,
@@ -15,7 +17,7 @@
         'actualites' => $direction->news->isNotEmpty() ? __('Actualités') : null,
         'documents' => $direction->documents->isNotEmpty() ? __('Documents') : null,
         'galerie' => $albums->isNotEmpty() ? __('Galerie photos') : null,
-    ]);
+    ]) + $noticeGroups->all();
 @endphp
 
 @section('content')
@@ -55,7 +57,7 @@
             <dl class="service-facts">
                 <div>
                     <dt><x-icon name="map" :size="18" /> {{ __('Adresse') }}</dt>
-                    <dd>{{ $direction->localized('location') ?: __(config('hopital.address')) }}</dd>
+                    <dd>{{ $direction->localized('location') ?: \App\Models\Setting::text('address') }}</dd>
                 </div>
                 @if ($direction->localized('reception_hours'))
                     <div>
@@ -202,6 +204,17 @@
             @endforeach
         </section>
     @endif
+
+    @foreach ($noticeGroups as $relation => $label)
+        <section class="container service-block service-row notices" id="{{ $relation }}">
+            <h2>{{ $label }}</h2>
+            <ul>
+                @foreach ($direction->{$relation}->sortByDesc(fn ($notice) => $notice->isActive()) as $notice)
+                    @include('partials.notice', ['notice' => $notice])
+                @endforeach
+            </ul>
+        </section>
+    @endforeach
 
     <div class="service-end"></div>
 </div>
