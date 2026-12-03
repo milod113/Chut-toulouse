@@ -20,27 +20,24 @@ class SiteController extends Controller
         ]);
     }
 
+    /**
+     * L’annuaire des services, classé par pôle. Une recherche ou un pôle choisi réduit la liste.
+     */
     public function services(Request $request)
     {
         $q = trim((string) $request->query('q'));
         $category = $request->query('categorie');
 
-        $services = Service::with('establishment')
-            ->when($q, fn ($query) => $query->where(fn ($w) => $w
-                ->where('name', 'like', "%{$q}%")
-                ->orWhere('category', 'like', "%{$q}%")
-                ->orWhere('description', 'like', "%{$q}%")
-                ->orWhere('name_ar', 'like', "%{$q}%")
-                ->orWhere('category_ar', 'like', "%{$q}%")))
+        $services = Service::with(['chief' => fn ($query) => $query->visible()])
+            ->when($q, fn ($query) => $query->whereAny(['name', 'category', 'description', 'name_ar', 'category_ar', 'description_ar'], 'like', "%{$q}%"))
             ->when($category, fn ($query) => $query->where('category', $category))
             ->orderBy('name')
-            ->paginate(12)
-            ->withQueryString();
+            ->get();
 
-        $categories = Service::whereNotNull('category')->orderBy('category')->get(['category', 'category_ar'])->unique('category')
-            ->mapWithKeys(fn (Service $service): array => [$service->category => $service->localized('category')]);
+        $groups = $services->groupBy(fn (Service $service): string => (string) $service->category)
+            ->sortKeysUsing(fn (string $a, string $b): int => ($a === '') <=> ($b === '') ?: strcasecmp($a, $b));
 
-        return view('pages.services.index', compact('services', 'categories', 'q', 'category'));
+        return view('pages.services.index', compact('services', 'groups', 'q', 'category'));
     }
 
     public function service(Service $service)
