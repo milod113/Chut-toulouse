@@ -29,7 +29,14 @@
                     @error($name)<span class="admin-error">{{ $message }}</span>@enderror
                 </label>
             @else
-                <x-admin.field :name="$name" :label="$field['label']" :type="$type" :options="$field['options'] ?? []" :value="$record->$name ?? ($name === 'sort_order' ? 0 : null)" :dir="($field['rtl'] ?? false) ? 'rtl' : 'auto'" />
+                <x-admin.field :name="$name" :label="$field['label']" :type="$type" :options="$field['options'] ?? []" :value="$record->$name ?? ($name === 'sort_order' ? 0 : null)" :dir="($field['rtl'] ?? false) ? 'rtl' : 'auto'" :list="isset($field['suggestions']) ? $name.'-suggestions' : null" />
+                @isset($field['suggestions'])
+                    <datalist id="{{ $name }}-suggestions">
+                        @foreach ($field['suggestions'] as $suggestion)
+                            <option value="{{ $suggestion }}"></option>
+                        @endforeach
+                    </datalist>
+                @endisset
             @endif
         @endforeach
         <button type="submit" class="btn btn--primary">Enregistrer</button>

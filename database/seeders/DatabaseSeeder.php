@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             ArticleSeeder::class,
             PageSeeder::class,
             ArabicContentSeeder::class,
+            GeneralSurgerySeeder::class,
         ]);
     }
 }

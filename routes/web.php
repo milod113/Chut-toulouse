@@ -1,10 +1,14 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController;
 use App\Http\Controllers\Admin\ArticleController;
+use App\Http\Controllers\Admin\ChangeRequestController;
+use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EstablishmentController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\PasswordController;
 use App\Http\Controllers\Admin\PractitionerController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\ServiceSections\ActController;
@@ -12,6 +16,8 @@ use App\Http\Controllers\Admin\ServiceSections\PublicationController;
 use App\Http\Controllers\Admin\ServiceSections\StaffController;
 use App\Http\Controllers\Admin\ServiceSections\UnitController;
 use App\Http\Controllers\Admin\ServiceSections\WorkController;
+use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +37,8 @@ Route::get('/langue/{locale}', function (string $locale) {
 
     return redirect()->back(fallback: route('home'));
 })->whereIn('locale', ['fr', 'ar'])->name('locale');
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:5,10')->name('contact.store');
 Route::view('/credits-photos', 'pages.credits')->name('credits');
 Route::get('/plan-du-site', [PageController::class, 'sitemap'])->name('sitemap');
 Route::get('/pages/{page}', [PageController::class, 'show'])->name('pages.show');
@@ -44,18 +52,38 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/connexion', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
     });
 
-    Route::middleware(['auth', 'can:admin'])->group(function () {
+    // Administrateurs et chefs de service
+    Route::middleware(['auth', 'can:panel'])->group(function () {
         Route::get('/', DashboardController::class)->name('dashboard');
         Route::post('/deconnexion', [LoginController::class, 'destroy'])->name('logout');
+        Route::get('/mot-de-passe', [PasswordController::class, 'edit'])->name('password.edit');
+        Route::put('/mot-de-passe', [PasswordController::class, 'update'])->middleware('throttle:5,1')->name('password.update');
+
+        Route::get('/demandes', [ChangeRequestController::class, 'index'])->name('changes.index');
+        Route::delete('/demandes/{change}', [ChangeRequestController::class, 'cancel'])->name('changes.cancel');
+        Route::get('/demandes/{change}/fichier/{field}', [ChangeRequestController::class, 'file'])->name('changes.file');
+
+        // Un chef de service n’accède qu’à son propre service
+        Route::middleware('can:manage-service,service')->group(function () {
+            Route::resource('services', ServiceController::class)->only('edit', 'update');
+
+            foreach (['units' => UnitController::class, 'practitioners' => StaffController::class, 'acts' => ActController::class, 'works' => WorkController::class, 'publications' => PublicationController::class] as $section => $controller) {
+                Route::resource("services.{$section}", $controller)->except('show')->parameters([$section => 'record']);
+            }
+        });
+    });
+
+    // Administrateurs seulement
+    Route::middleware(['auth', 'can:admin'])->group(function () {
         Route::resource('pages', AdminPageController::class)->except('show');
         Route::resource('articles', ArticleController::class)->except('show');
-        Route::resource('services', ServiceController::class)->except('show');
-
-        foreach (['units' => UnitController::class, 'practitioners' => StaffController::class, 'acts' => ActController::class, 'works' => WorkController::class, 'publications' => PublicationController::class] as $section => $controller) {
-            Route::resource("services.{$section}", $controller)->except('show')->parameters([$section => 'record']);
-        }
-
+        Route::resource('services', ServiceController::class)->only('index', 'create', 'store', 'destroy');
         Route::resource('practitioners', PractitionerController::class)->except('show');
         Route::resource('establishments', EstablishmentController::class)->except('show');
+        Route::resource('users', UserController::class)->except('show');
+        Route::resource('announcements', AnnouncementController::class)->except('show');
+        Route::resource('messages', ContactMessageController::class)->only('index', 'show', 'update', 'destroy');
+        Route::post('/demandes/{change}/approuver', [ChangeRequestController::class, 'approve'])->name('changes.approve');
+        Route::post('/demandes/{change}/refuser', [ChangeRequestController::class, 'reject'])->name('changes.reject');
     });
 });

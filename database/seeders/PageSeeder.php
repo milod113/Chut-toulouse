@@ -173,7 +173,7 @@ MARKDOWN,
                 'content' => <<<'MARKDOWN'
 ## Données traitées par ce site
 
-Le site public ne contient pas de formulaire de collecte. Il utilise des cookies techniques nécessaires à son fonctionnement, et le serveur peut enregistrer l’adresse IP et la page demandée.
+Le formulaire de contact enregistre votre nom, votre adresse e-mail ou votre numéro de téléphone, l’objet et le texte de votre message. Ces données servent uniquement à traiter votre demande ; elles sont chiffrées dans la base et réservées aux personnes autorisées. Le site utilise aussi des cookies techniques nécessaires à son fonctionnement, et le serveur peut enregistrer l’adresse IP et la page demandée.
 
 La police de caractères est chargée depuis Google Fonts : votre navigateur transmet alors son adresse IP à Google.
 

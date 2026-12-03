@@ -1,7 +1,9 @@
 @props(['resource', 'model', 'title'])
 <div class="admin-head">
     <h1>{{ $model->exists ? 'Modifier' : 'Ajouter' }} : {{ $title }}</h1>
-    <a href="{{ route("admin.$resource.index") }}" class="link-more">Retour à la liste</a>
+    @can('admin')
+        <a href="{{ route("admin.$resource.index") }}" class="link-more">Retour à la liste</a>
+    @endcan
 </div>
 {{ $tabs ?? '' }}
 <div class="admin-card">

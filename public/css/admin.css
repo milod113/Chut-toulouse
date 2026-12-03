@@ -20,6 +20,18 @@
 .admin-tabs a:hover, .admin-tabs a.is-active { border-bottom-color: var(--secondary); color: var(--secondary); }
 .admin-main h2 { color: var(--primary); font-weight: 500; margin: 0; }
 .admin-card h2 { margin-bottom: 20px; }
+.admin-change { margin-bottom: 20px; }
+.admin-change h2 { font-size: 20px; margin-bottom: 14px; }
+.admin-diff td { vertical-align: top; white-space: pre-line; overflow-wrap: anywhere; }
+.admin-change__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-top: 18px; }
+.admin-change__reject { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.admin-change__reject input { font: inherit; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; min-width: 260px; }
+.admin-subtitle { margin: 40px 0 16px !important; }
+.admin-filters { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.admin-filters select { font: inherit; padding: 10px 14px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+.admin-table tr.is-new td { font-weight: 600; }
+.admin-message { white-space: pre-line; overflow-wrap: anywhere; padding: 16px; background: var(--tint); }
+.admin-delete { margin-top: 24px; }
 .admin-arabic { display: grid; gap: 16px; margin: 0; padding: 20px; border: 1px solid var(--border); }
 .admin-arabic legend { padding: 0 8px; font-weight: 600; color: var(--primary); }
 .admin-help { margin: -8px 0 0; font-size: 14px; color: var(--muted); }

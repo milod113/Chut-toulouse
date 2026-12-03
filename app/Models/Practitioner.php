@@ -12,7 +12,39 @@ class Practitioner extends Model
 {
     use HasArabicText;
 
-    protected $fillable = ['first_name', 'last_name', 'title', 'specialty', 'service_id', 'unit_id', 'role', 'role_ar', 'photo', 'is_visible'];
+    /** Catégorie de personnel => titre de la liste sur le site. */
+    public const CATEGORIES = [
+        'Médical' => 'Personnel médical',
+        'Paramédical' => 'Personnel paramédical',
+        'Autre' => 'Autre personnel',
+    ];
+
+    /** Fonctions proposées à la saisie. Toute autre fonction reste possible. */
+    public const ROLES = [
+        'Professeur',
+        'Maître de conférences A',
+        'Maître de conférences B',
+        'Maître assistant',
+        'Praticien spécialiste',
+        'Médecin généraliste',
+        'Résident',
+        'Interne',
+        'Surveillant médical chef',
+        'Infirmier de santé publique',
+        'Infirmier anesthésiste',
+        'Instrumentiste',
+        'Aide-soignant',
+        'Kinésithérapeute',
+        'Manipulateur en imagerie médicale',
+        'Secrétaire médicale',
+        'Psychologue',
+        'Assistant social',
+        'Agent administratif',
+        'Brancardier',
+        'Agent de service',
+    ];
+
+    protected $fillable = ['category', 'first_name', 'last_name', 'title', 'specialty', 'service_id', 'unit_id', 'role', 'role_ar', 'photo', 'is_visible'];
 
     protected $casts = ['is_visible' => 'boolean'];
 
@@ -42,6 +74,18 @@ class Practitioner extends Model
     public function scopeVisible(Builder $query): void
     {
         $query->where('is_visible', true);
+    }
+
+    /**
+     * La fonction dans la langue affichée : la saisie arabe, sinon la traduction d’une fonction proposée.
+     */
+    public function displayRole(): string
+    {
+        if (blank($this->role)) {
+            return __((string) $this->specialty);
+        }
+
+        return app()->isLocale('ar') && blank($this->role_ar) ? __($this->role) : $this->localized('role');
     }
 
     public function service(): BelongsTo

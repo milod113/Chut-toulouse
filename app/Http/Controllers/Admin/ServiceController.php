@@ -3,17 +3,33 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Admin\Concerns\GeneratesSlugs;
+use App\Http\Controllers\Admin\Concerns\RequestsApproval;
 use App\Http\Controllers\Controller;
+use App\Models\ChangeRequest;
 use App\Models\Establishment;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ServiceController extends Controller
 {
     use GeneratesSlugs;
+    use RequestsApproval;
+
+    private const CHIEF_LABELS = [
+        'description' => 'Description', 'description_ar' => 'Description (arabe)',
+        'missions' => 'Missions', 'missions_ar' => 'Missions (arabe)',
+        'phone' => 'Téléphone', 'email' => 'Adresse e-mail',
+        'location' => 'Localisation', 'location_ar' => 'Localisation (arabe)',
+        'consultation_hours' => 'Horaires de consultation', 'consultation_hours_ar' => 'Horaires (arabe)',
+        'beds' => 'Nombre de lits',
+    ];
+
+    /** Champs réservés à l’administrateur : un chef de service ne peut pas les changer. */
+    private const ADMIN_ONLY = ['name', 'name_ar', 'category', 'category_ar', 'establishment_id', 'chief_id'];
 
     public function index(): View
     {
@@ -34,22 +50,33 @@ class ServiceController extends Controller
         return redirect()->route('admin.services.index')->with('status', 'Service : ajout enregistré.');
     }
 
-    public function edit(Service $service): View
+    public function edit(Request $request, Service $service): View
     {
-        return $this->form($service);
+        return $this->form($this->withPendingValues($request, $service, ChangeRequest::PRESENTATION, $service));
     }
 
     public function update(Request $request, Service $service): RedirectResponse
     {
-        $service->update($this->validated($request, $service));
+        $data = $this->validated($request, $service);
 
-        return redirect()->route('admin.services.edit', $service)->with('status', 'Service : modification enregistrée.');
+        if ($request->user()->can('admin')) {
+            $service->update($data);
+            $message = 'Service : modification enregistrée.';
+        } else {
+            $fields = array_map(fn (string $label): array => ['label' => $label], self::CHIEF_LABELS);
+            $message = $this->submitForApproval($request, $service, ChangeRequest::PRESENTATION, $service, $data, [], $fields)
+                ? 'Présentation : demande envoyée à l’administrateur. Elle sera publiée après validation.'
+                : 'Présentation : aucune modification à envoyer.';
+        }
+
+        return redirect()->route('admin.services.edit', $service)->with('status', $message);
     }
 
     public function destroy(Service $service): RedirectResponse
     {
         // Supprimées une à une pour effacer aussi leurs fichiers PDF.
         $service->publications->each->delete();
+        ChangeRequest::where('service_id', $service->id)->get()->each->delete();
         $service->delete();
 
         return redirect()->route('admin.services.index')->with('status', 'Service : suppression effectuée.');
@@ -69,7 +96,7 @@ class ServiceController extends Controller
      */
     private function validated(Request $request, ?Service $service = null): array
     {
-        return $request->validate([
+        $rules = [
             'chief_id' => ['nullable', Rule::exists('practitioners', 'id')->where('service_id', $service?->id ?? 0)],
             'missions' => ['nullable', 'string', 'max:5000'],
             'missions_ar' => ['nullable', 'string', 'max:5000'],
@@ -87,6 +114,12 @@ class ServiceController extends Controller
             'description' => ['nullable', 'string', 'max:5000'],
             'phone' => ['nullable', 'string', 'max:255'],
             'establishment_id' => ['nullable', 'exists:establishments,id'],
-        ]);
+        ];
+
+        if ($request->user()->cannot('admin')) {
+            $rules = Arr::except($rules, self::ADMIN_ONLY);
+        }
+
+        return $request->validate($rules);
     }
 }

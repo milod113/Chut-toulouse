@@ -20,6 +20,7 @@
             <p><x-icon name="map" :size="20" /> {{ __(config('hopital.address')) }}</p>
             <p><x-icon name="phone" :size="20" /> <span>{{ __('Standard') }} : <bdi dir="ltr">{{ config('hopital.phone') }}</bdi><br>{{ __('Fax') }} : <bdi dir="ltr">{{ config('hopital.fax') }}</bdi></span></p>
             <p><x-icon name="document" :size="20" /> <a href="mailto:{{ config('hopital.email') }}">{{ config('hopital.email') }}</a></p>
+            <a href="{{ route('contact') }}" class="btn btn--primary btn--block">{{ __('Écrire un message') }}</a>
         </aside>
     </div>
 </section>

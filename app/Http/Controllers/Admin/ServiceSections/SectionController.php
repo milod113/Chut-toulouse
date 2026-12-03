@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin\ServiceSections;
 
+use App\Http\Controllers\Admin\Concerns\RequestsApproval;
 use App\Http\Controllers\Controller;
 use App\Models\Service;
 use Illuminate\Database\Eloquent\Model;
@@ -18,13 +19,17 @@ use Illuminate\View\View;
  */
 abstract class SectionController extends Controller
 {
+    use RequestsApproval;
+
+    private const SENT = 'demande envoyée à l’administrateur. Elle sera publiée après validation.';
+
     /** Nom de la relation sur le service, repris dans les adresses. */
     protected string $section;
 
     protected string $label;
 
     /**
-     * @return array<string, array{label: string, rules: array<mixed>, type?: string, options?: array<mixed>, rtl?: bool}>
+     * @return array<string, array{label: string, rules: array<mixed>, type?: string, options?: array<mixed>, rtl?: bool, suggestions?: list<string>}>
      */
     abstract protected function fields(Service $service): array;
 
@@ -51,29 +56,60 @@ abstract class SectionController extends Controller
 
     public function store(Request $request, Service $service): RedirectResponse
     {
-        $service->{$this->section}()->create($this->validated($request, $service));
+        [$data, $uploads] = $this->validated($request, $service);
 
-        return $this->backToList($service, 'ajout enregistré.');
+        if ($request->user()->can('admin')) {
+            $service->{$this->section}()->create([...$data, ...$this->storeUploads($uploads)]);
+
+            return $this->backToList($service, 'ajout enregistré.');
+        }
+
+        $this->submitForApproval($request, $service, $this->section, null, $data, $uploads, $this->fields($service));
+
+        return $this->backToList($service, self::SENT);
     }
 
-    public function edit(Service $service, string $record): View
+    public function edit(Request $request, Service $service, string $record): View
     {
-        return $this->form($service, $service->{$this->section}()->findOrFail($record));
+        $model = $service->{$this->section}()->findOrFail($record);
+
+        return $this->form($service, $this->withPendingValues($request, $service, $this->section, $model));
     }
 
     public function update(Request $request, Service $service, string $record): RedirectResponse
     {
         $model = $service->{$this->section}()->findOrFail($record);
-        $model->update($this->validated($request, $service, $model));
+        [$data, $uploads] = $this->validated($request, $service);
 
-        return $this->backToList($service, 'modification enregistrée.');
+        if ($request->user()->can('admin')) {
+            $model->update([...$data, ...$this->storeUploads($uploads, $model)]);
+
+            return $this->backToList($service, 'modification enregistrée.');
+        }
+
+        // Retirer une personne du site (retrait de son accord) prend effet tout de suite.
+        if (($data['is_visible'] ?? null) === false && $model->getAttribute('is_visible')) {
+            $model->update(['is_visible' => false]);
+        }
+
+        $sent = $this->submitForApproval($request, $service, $this->section, $model, $data, $uploads, $this->fields($service));
+
+        return $this->backToList($service, $sent ? self::SENT : 'aucune modification à envoyer.');
     }
 
-    public function destroy(Service $service, string $record): RedirectResponse
+    public function destroy(Request $request, Service $service, string $record): RedirectResponse
     {
-        $service->{$this->section}()->findOrFail($record)->delete();
+        $model = $service->{$this->section}()->findOrFail($record);
 
-        return $this->backToList($service, 'suppression effectuée.');
+        if ($request->user()->can('admin')) {
+            $model->delete();
+
+            return $this->backToList($service, 'suppression effectuée.');
+        }
+
+        $this->requestDeletion($request, $service, $this->section, $model);
+
+        return $this->backToList($service, self::SENT);
     }
 
     /**
@@ -115,15 +151,16 @@ abstract class SectionController extends Controller
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array{array<string, mixed>, array<string, UploadedFile>} les valeurs saisies et les fichiers envoyés
      */
-    private function validated(Request $request, Service $service, ?Model $record = null): array
+    private function validated(Request $request, Service $service): array
     {
         $fields = $this->fields($service);
         $data = $request->validate(
             array_map(fn (array $field): array => $field['rules'], $fields),
             attributes: array_map(fn (array $field): string => $field['label'], $fields),
         );
+        $uploads = [];
 
         foreach ($fields as $name => $field) {
             $type = $field['type'] ?? 'text';
@@ -136,19 +173,33 @@ abstract class SectionController extends Controller
                 continue;
             }
 
-            $file = $data[$name] ?? null;
-            unset($data[$name]);
-
-            if ($file instanceof UploadedFile) {
-                if ($record?->getAttribute($name)) {
-                    Storage::disk('public')->delete($record->getAttribute($name));
-                }
-
-                $data[$name] = $file->store($this->section, 'public');
+            if (($data[$name] ?? null) instanceof UploadedFile) {
+                $uploads[$name] = $data[$name];
             }
+
+            unset($data[$name]);
         }
 
-        return $data;
+        return [$data, $uploads];
+    }
+
+    /**
+     * @param  array<string, UploadedFile>  $uploads
+     * @return array<string, string>
+     */
+    private function storeUploads(array $uploads, ?Model $record = null): array
+    {
+        $paths = [];
+
+        foreach ($uploads as $name => $file) {
+            if ($record?->getAttribute($name)) {
+                Storage::disk('public')->delete($record->getAttribute($name));
+            }
+
+            $paths[$name] = $file->store($this->section, 'public');
+        }
+
+        return $paths;
     }
 
     private function backToList(Service $service, string $message): RedirectResponse

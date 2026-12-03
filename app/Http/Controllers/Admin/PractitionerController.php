@@ -7,6 +7,7 @@ use App\Models\Practitioner;
 use App\Models\Service;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PractitionerController extends Controller
@@ -63,6 +64,7 @@ class PractitionerController extends Controller
     private function validated(Request $request): array
     {
         $data = $request->validate([
+            'category' => ['required', Rule::in(array_keys(Practitioner::CATEGORIES))],
             'role' => ['nullable', 'string', 'max:255'],
             'role_ar' => ['nullable', 'string', 'max:255'],
             'title' => ['nullable', 'string', 'max:20'],

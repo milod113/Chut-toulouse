@@ -20,7 +20,7 @@ class QuickLinkSeeder extends Seeder
             ['Plans et accès', '/etablissements', 'map'],
             ['Payer ma facture', '/pages/payer-ma-facture', 'document'],
             ['Demander mon dossier médical', '/pages/demander-mon-dossier-medical', 'document'],
-            ['Nous contacter', '/a-propos#contact', 'phone'],
+            ['Nous contacter', '/contact', 'phone'],
             ['Offres d’emploi', '/pages/recrutement', 'users'],
             ['Trouver un service', '/services', 'search'],
         ];

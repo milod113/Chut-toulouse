@@ -10,11 +10,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family={{ app()->isLocale('ar') ? 'Readex+Pro' : 'Lexend' }}:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=9">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=17">
 </head>
 <body>
     <a class="skip-link" href="#contenu">{{ __('Aller au contenu') }}</a>
 
+    @include('partials.announcements')
     @include('partials.header')
 
     <main id="contenu">

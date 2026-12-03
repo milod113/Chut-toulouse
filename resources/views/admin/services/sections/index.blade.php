@@ -4,9 +4,14 @@
 @section('content')
 <div class="admin-head">
     <h1>{{ $service->name }}</h1>
-    <a href="{{ route('admin.services.index') }}" class="link-more">Tous les services</a>
+    @can('admin')
+        <a href="{{ route('admin.services.index') }}" class="link-more">Tous les services</a>
+    @endcan
 </div>
 <x-admin.service-tabs :service="$service" />
+@cannot('admin')
+    <p class="admin-status">Vos modifications sont publiées après validation par l’administrateur. <a href="{{ route('admin.changes.index') }}">Voir mes demandes</a></p>
+@endcannot
 <div class="admin-head">
     <h2>{{ $label }}</h2>
     <a href="{{ route("admin.services.$section.create", $service) }}" class="btn btn--primary">Ajouter</a>

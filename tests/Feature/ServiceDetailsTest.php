@@ -50,7 +50,7 @@ class ServiceDetailsTest extends TestCase
         $unit = $this->service->units()->firstOrFail();
 
         $this->post("{$base}/practitioners", [
-            'first_name' => 'Amina', 'last_name' => 'Exemple', 'role' => 'Maître de conférences',
+            'category' => 'Médical', 'first_name' => 'Amina', 'last_name' => 'Exemple', 'role' => 'Maître de conférences',
             'unit_id' => $unit->id, 'is_visible' => '1', 'photo' => UploadedFile::fake()->image('photo.jpg'),
         ])->assertSessionHasNoErrors();
         $person = $this->service->practitioners()->firstOrFail();
@@ -69,6 +69,33 @@ class ServiceDetailsTest extends TestCase
 
         $this->get('/services/cardiologie')->assertSeeInOrder(['Chef de service', 'Amina Exemple', 'Rythmologie', 'Échocardiographie', 'Registre', 'Étude locale']);
         $this->withSession(['locale' => 'ar'])->get('/services/cardiologie')->assertSee('رئيس المصلحة');
+    }
+
+    public function test_lists_the_staff_by_category_in_both_languages(): void
+    {
+        foreach ([['Autre', 'Secrétaire médicale', 'Trois'], ['Paramédical', 'Instrumentiste', 'Deux'], ['Médical', 'Résident', 'Un']] as [$category, $role, $name]) {
+            $this->service->practitioners()->create(['category' => $category, 'role' => $role, 'first_name' => 'Agent', 'last_name' => $name, 'is_visible' => true]);
+        }
+
+        $this->get('/services/cardiologie')->assertSeeInOrder(['Personnel médical', 'Agent Un', 'Personnel paramédical', 'Agent Deux', 'Autre personnel', 'Agent Trois']);
+        $this->withSession(['locale' => 'ar'])->get('/services/cardiologie')->assertSeeInOrder(['الطاقم الطبي', 'طبيب مقيم', 'السلك شبه الطبي']);
+    }
+
+    public function test_rejects_an_unknown_staff_category(): void
+    {
+        $this->actingAs(User::factory()->admin()->create())
+            ->post('/admin/services/cardiologie/practitioners', ['first_name' => 'A', 'last_name' => 'B', 'category' => 'Inconnue'])
+            ->assertSessionHasErrors('category');
+    }
+
+    public function test_shows_each_arabic_mission_on_its_own_line_without_cutting_letters(): void
+    {
+        $this->service->update(['missions_ar' => 'العلاج المبرمج
+التكوين المتواصل']);
+
+        $this->withSession(['locale' => 'ar'])->get('/services/cardiologie')
+            ->assertSee('<li>العلاج المبرمج</li>', false)
+            ->assertSee('<li>التكوين المتواصل</li>', false);
     }
 
     public function test_hides_a_staff_member_who_has_not_agreed_to_be_shown(): void

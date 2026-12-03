@@ -91,6 +91,6 @@ return [
     'top_links' => [
         'Espace professionnels' => '/admin',
         'Recrutement' => '/pages/recrutement',
-        'Nous contacter' => '/a-propos#contact',
+        'Nous contacter' => '/contact',
     ],
 ];

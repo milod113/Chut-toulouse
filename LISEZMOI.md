@@ -46,6 +46,24 @@ Dans `/admin` → Services → Modifier : présentation, unités, personnel, act
 Un membre du personnel n’apparaît sur le site que si « Afficher sur le site public » est coché.
 Pour les photos et les PDF, lancez une fois `php artisan storage:link`.
 
+## Comptes des chefs de service
+
+Dans `/admin` → Comptes, un administrateur crée un compte rattaché à un service. Ce compte ne modifie que
+la fiche de ce service (pas son nom, son pôle, son établissement ni son chef). Chacun change son mot de passe
+dans « Mon mot de passe ». Les comptes administrateurs se créent avec `php artisan app:create-admin`.
+
+## Annonces et validation
+
+- `/admin` → Annonces : bandeau en haut du site, avec période d’affichage (heure d’Algérie).
+- Les saisies d’un chef de service attendent dans « À valider » ; rien ne change sur le site avant approbation.
+  Exception : décocher « Afficher sur le site public » retire la personne immédiatement.
+
+## Contact et réclamations
+
+Le formulaire `/contact` enregistre les messages, lisibles dans `/admin` → Messages (administrateurs seulement).
+Les données sont chiffrées avec `APP_KEY` : **sauvegardez cette clé**, sans elle les messages sont illisibles.
+Aucun e-mail n’est envoyé et rien n’est effacé automatiquement.
+
 ## Pages
 
 | URL | Contenu |

@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -23,7 +25,9 @@ class LoginController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (! Auth::attempt([...$credentials, 'is_admin' => true], $request->boolean('remember'))) {
+        $canEnter = fn (User $user): bool => Gate::forUser($user)->allows('panel');
+
+        if (! Auth::attemptWhen($credentials, $canEnter, $request->boolean('remember'))) {
             throw ValidationException::withMessages(['email' => 'Identifiants incorrects.']);
         }
 

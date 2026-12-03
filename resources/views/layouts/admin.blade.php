@@ -7,7 +7,7 @@
     <title>@yield('title') · Administration</title>
     <link rel="icon" href="{{ asset(config('hopital.logo')) }}" type="image/png">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=4">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=6">
 </head>
 <body class="admin">
     @auth
@@ -15,9 +15,19 @@
             <div class="container admin-bar__inner">
                 <a href="{{ route('admin.dashboard') }}" class="admin-bar__brand">Administration · {{ config('hopital.short_name') }}</a>
                 <nav aria-label="Administration">
-                    @foreach (['pages' => 'Pages', 'articles' => 'Actualités', 'services' => 'Services', 'practitioners' => 'Professionnels', 'establishments' => 'Établissements'] as $section => $label)
-                        <a href="{{ route("admin.$section.index") }}" @class(['is-active' => request()->routeIs("admin.$section.*")])>{{ $label }}</a>
-                    @endforeach
+                    @can('admin')
+                        @foreach (['pages' => 'Pages', 'articles' => 'Actualités', 'services' => 'Services', 'practitioners' => 'Professionnels', 'establishments' => 'Établissements'] as $section => $label)
+                            <a href="{{ route("admin.$section.index") }}" @class(['is-active' => request()->routeIs("admin.$section.*")])>{{ $label }}</a>
+                        @endforeach
+                        <a href="{{ route('admin.messages.index') }}" @class(['is-active' => request()->routeIs('admin.messages.*')])>Messages ({{ $newMessages }})</a>
+                        <a href="{{ route('admin.announcements.index') }}" @class(['is-active' => request()->routeIs('admin.announcements.*')])>Annonces</a>
+                        <a href="{{ route('admin.changes.index') }}" @class(['is-active' => request()->routeIs('admin.changes.*')])>À valider ({{ $pendingChanges }})</a>
+                        <a href="{{ route('admin.users.index') }}" @class(['is-active' => request()->routeIs('admin.users.*')])>Comptes</a>
+                    @else
+                        <a href="{{ route('admin.dashboard') }}">Mon service</a>
+                        <a href="{{ route('admin.changes.index') }}" @class(['is-active' => request()->routeIs('admin.changes.*')])>Mes demandes</a>
+                    @endcan
+                    <a href="{{ route('admin.password.edit') }}" @class(['is-active' => request()->routeIs('admin.password.*')])>Mon mot de passe</a>
                     <a href="{{ route('home') }}">Voir le site</a>
                 </nav>
                 <form method="post" action="{{ route('admin.logout') }}">
